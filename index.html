@@ -79,6 +79,9 @@ article{min-height:60vh}
 .def p{margin:0 0 .7em;text-align:justify}
 .katex{direction:ltr;unicode-bidi:isolate;font-size:1.02em;color:var(--ink)}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .tbl{white-space:pre-wrap;font-size:15px;line-height:1.7;border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;margin:0 0 .8em}
+.figs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0 6px}
+.figs figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px;max-width:100%}
+.figs img{display:block;max-width:100%;max-height:420px;height:auto}
 .credit{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:18px;padding-top:8px}
 .empty{color:var(--mute)}
 #list{border-inline-start:1px solid var(--rule);max-height:100dvh;overflow:auto;position:sticky;top:0;padding-top:8px}
@@ -170,6 +173,7 @@ function show(i,keep){
   $('view').innerHTML=`<p class="crtop">وەرگێڕانی حوسێن ڕابی · فەرهەنگی فیزیای ئۆکسفۆرد</p><div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div><div class="rule"></div>
   <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
   <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
+  ${r.im.length?`<div class="figs">${r.im.map(n=>`<figure><img src="img/${encodeURIComponent(n)}" alt="${esc(r.k||r.e)}" loading="lazy"></figure>`).join('')}</div>`:''}
   <p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>`;
   try{window.renderMathInElement&&renderMathInElement($('view'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:false})}catch(e){}
   document.querySelectorAll('#list button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
@@ -227,7 +231,7 @@ $('msgs').addEventListener('click',e=>{const a=e.target.closest('[data-ask]'),o=
     const res=await fetch('dic.json'),rd=res.body.getReader();let got=0,ch=[];
     for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('count').textContent=(got/1e6).toFixed(1)+' MB';}
     const txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());
-    D=JSON.parse(txt).map(([e,k,o,y,s,v,d])=>{const ne=norm(e);return{e,k,o,y,s,v,d,ne,fe:fold(ne),nk:norm(k),no:norm(k+' '+o),ns:fold(norm(e+' '+y))}});
+    D=JSON.parse(txt).map(([e,k,o,y,s,v,d,im])=>{const ne=norm(e);return{e,k,o,y,s,v,d,im:im||[],ne,fe:fold(ne),nk:norm(k),no:norm(k+' '+o),ns:fold(norm(e+' '+y))}});
     D.sort((a,b)=>a.fe.localeCompare(b.fe));
     renderList();renderHist();
     {const pool=D.map((r,i)=>r.d&&r.k?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)],true)}
