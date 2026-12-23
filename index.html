@@ -214,7 +214,7 @@ function lat(t){return t.split(/([A-Za-z][A-Za-z0-9.'’\-–]*(?:\s+[A-Za-z0-9]
 function para(p){return p.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map((x,i)=>i%2?esc(x):txtPart(x)).join('')}
 function defHtml(t){
   let h='',inT=false,buf=[];
-  const flush=()=>{if(inT){h+=`<div class="tbl" dir="auto">${esc(buf.join('\n'))}</div>`;inT=false}};
+  const flush=()=>{if(inT){h+=`<div class="tbl" dir="auto">${lat(buf.join('\n'))}</div>`;inT=false}};
   for(const p of (t||'').split('\n')){
     if(p.startsWith('[جەدوەل]')){flush();inT=true;buf=[];continue}
     if(inT&&p.includes(' | ')){buf.push(p);continue}
@@ -224,7 +224,7 @@ function defHtml(t){
 }
 function show(i,keep){
   cur=i;const r=D[i];
-  const vol=r.v===1?'بەرگی 1 · A–P':r.v===2?'بەرگی 2 · Q–Z':'لە ناو پێناسەکانەوە';
+  const vol=r.v===1?'بەرگی 1 · <span class="en">A–P</span>':r.v===2?'بەرگی 2 · <span class="en">Q–Z</span>':'لە ناو پێناسەکانەوە';
   $('view').innerHTML=`<p class="crtop">وەرگێڕانی حوسێن ڕابی · فەرهەنگی فیزیای ئۆکسفۆرد</p><div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div><div class="rule"></div>
   <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
   <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
@@ -338,5 +338,17 @@ $('msgs').addEventListener('click',e=>{const a=e.target.closest('[data-ask]'),o=
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
+<style>
+/* one type scale: title 36 · headword 66 · body 26 · secondary 19 · small 16; Latin always Schibsted Grotesk at about 0.72 of the Kurdish around it */
+.meta,.crtop,.pk,.ix .note,.bbtn,#chat .ch,.m{font-size:19px}
+.pk h4{font-size:21px}
+.credit,#count,.pk .w,.pk li .by,.m.b .x,.ixl .g,#sugg .e,#list .e{font-size:16px}
+.see,.meta .en,.credit .en{font-size:16px}
+.def .lat,.def .enx,.tbl .lat{font-size:.72em;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:400;color:inherit}
+.def .enx{color:var(--mute)}
+.ixl.en a{font-size:17px}
+.chips button,.m.b .more{font-size:18px}
+.pk input,.pk button,#chatin,#chatf button{font-size:19px}
+</style>
 </body>
 </html>
