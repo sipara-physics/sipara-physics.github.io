@@ -185,7 +185,7 @@ function renderList(){
   const box=$('sugg');
   if(!q.trim()){box.hidden=true;$('q').setAttribute('aria-expanded','false');act=-1;return}
   const lim=shown.slice(0,10);act=lim.length?0:-1;
-  box.innerHTML=lim.length?lim.map((i,j)=>`<button type="button" role="option" id="sg${j}" data-i="${i}" aria-selected="${j===0}"><span class="k">${esc(D[i].k||'…')}</span><span class="e en">${esc(D[i].e)}</span></button>`).join(''):'<div class="none">هیچ ئەنجامێک نییە.</div>';
+  box.innerHTML=lim.length?lim.map((i,j)=>`<button type="button" role="option" id="sg${j}" data-i="${i}" aria-selected="${j===0}"><span class="k">${esc(D[i].k||'…')}</span><span class="e en">${esc(D[i].e)}</span></button>`).join(''):'<div class="none">هیچ ئەنجامێک نییە لە سیپارەدا.</div>';box.innerHTML+=`<button type="button" class="all">لە هەر سێ فەرهەنگەکەدا بگەڕێ: «${esc(q)}»</button>`;
   box.hidden=false;$('q').setAttribute('aria-expanded','true');
 }
 function setAct(j){const bs=[...$('sugg').querySelectorAll('button')];if(!bs.length)return;act=(j+bs.length)%bs.length;bs.forEach((b,k)=>b.setAttribute('aria-selected',k===act));bs[act].scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant','sg'+act)}
@@ -248,6 +248,7 @@ function show(i,keep){
   const vol=r.v===1?'بەرگی 1 · <span class="en">A–P</span>':r.v===2?'بەرگی 2 · <span class="en">Q–Z</span>':'لە ناو پێناسەکانەوە';
   $('view').innerHTML=`<p class="crtop">وەرگێڕانی حوسێن ڕابی · فەرهەنگی فیزیای ئۆکسفۆرد</p><div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div><div class="rule"></div>
   <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
+  <div class="cmp" id="cmpbox"></div>
   <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
   ${r.im.length?`<div class="figs">${r.im.map(n=>`<figure><img src="img/${encodeURIComponent(n)}" alt="${esc(r.k||r.e)}" loading="lazy"></figure>`).join('')}</div>`:''}
   ${pkBox(r)}<p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>`;
@@ -255,7 +256,7 @@ function show(i,keep){
   document.querySelectorAll('#list button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
   document.querySelector(`#list button[data-i="${i}"]`)?.setAttribute('aria-current','true');
   if(!keep){H=[r.e,...H.filter(x=>x!==r.e)].slice(0,6);try{localStorage.setItem('farhang-hist',JSON.stringify(H))}catch(e){}renderHist()}
-  history.replaceState(null,'','#w='+encodeURIComponent(r.e));loadPk(r);linkify();
+  history.replaceState(null,'','#w='+encodeURIComponent(r.e));loadPk(r);linkify();cmpBox();
   if(innerWidth<=780)$('view').scrollIntoView({block:'start'});
 }
 function renderHist(){}
@@ -271,7 +272,7 @@ $('q').addEventListener('focus',()=>{if($('q').value.trim())renderList()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b)go(b.dataset.see)});
 $('rnd').addEventListener('click',e=>{e.preventDefault();const pool=D.map((r,i)=>r.d?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)])});
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderList,80)});
-$('q').addEventListener('keydown',e=>{const open=!$('sugg').hidden;if(e.key==='ArrowDown'&&open){e.preventDefault();setAct(act+1)}else if(e.key==='ArrowUp'&&open){e.preventDefault();setAct(act-1)}else if(e.key==='Enter'){const b=$('sugg').querySelectorAll('button')[act];if(open&&b){e.preventDefault();pick(+b.dataset.i)}else if(shown.length)pick(shown[0])}else if(e.key==='Escape'){$('sugg').hidden=true}});
+$('q').addEventListener('keydown',e=>{const open=!$('sugg').hidden;if(e.key==='ArrowDown'&&open){e.preventDefault();setAct(act+1)}else if(e.key==='ArrowUp'&&open){e.preventDefault();setAct(act-1)}else if(e.key==='Enter'){const b=$('sugg').querySelectorAll('button')[act];if(open&&b){e.preventDefault();pick(+b.dataset.i)}else if(shown.length)pick(shown[0]);else{e.preventDefault();showAll($('q').value)}}else if(e.key==='Escape'){$('sugg').hidden=true}});
 
 
 const REPO='sipara-physics/sipara-physics.github.io';
@@ -312,9 +313,9 @@ function showIndex(kind){cur=-1;$('q').value='';$('sugg').hidden=true;
 $('ixen').addEventListener('click',()=>showIndex('en'));$('ixku').addEventListener('click',()=>showIndex('ku'));
 $('view').addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({block:'start'});return}
   const a=e.target.closest('.ixl a[data-i]');if(a){e.preventDefault();show(+a.dataset.i);window.scrollTo(0,0)}});
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='en'||h==='ku'){showIndex(h);return true}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('all=')){setTimeout(()=>showAll(h.slice(4)),0);return true}if(h==='en'||h==='ku'){showIndex(h);return true}
   if(h.startsWith('w=')){const t=fold(norm(h.slice(2)));const i=D.findIndex(r=>r.fe===t);if(i>=0){show(i,true);return true}}return false}
-addEventListener('hashchange',()=>{const h=location.hash;if(h==='#en'||h==='#ku'||h.startsWith('#w='))route()});
+addEventListener('hashchange',()=>{const h=location.hash;if(h==='#en'||h==='#ku'||h.startsWith('#w=')||h.startsWith('#all='))route()});
 
 let LK=null,LKRX=null;
 fetch('links.json').then(r=>r.json()).then(a=>{LK=new Map(a);LKRX=new RegExp('(?<![\\u0600-\\u06FF\\u200c])('+a.map(x=>x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=(?:ەکانی|ەکان|ەکەی|ەکە|یەکی|یەک|ێکی|ێک|ەی|انی|ان|یە|ی|ە|دا|ەوە|ەکاندا|ەکەدا)?(?![\\u0600-\\u06FF\\u200c]))','g');if(cur>=0)linkify()}).catch(()=>{});
@@ -330,6 +331,42 @@ function linkify(){
     if(frag){frag.append(s.slice(last));t.replaceWith(frag)}}
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a.lk');if(!a)return;e.preventDefault();const t=fold(norm(a.dataset.go));const i=D.findIndex(r=>r.fe===t);if(i>=0){show(i);window.scrollTo(0,0)}});
+
+let KR=[],KA=[],XL=false;
+const lemE=s=>norm(s).replace(/\s*\(.*?\)/g,'').replace(/\s+symbol.*$/,'').replace(/[^a-z0-9\- ]/g,' ').replace(/\s+/g,' ').trim().split(' ').map(t=>t.length>4&&t.endsWith('ies')?t.slice(0,-3)+'y':t.length>3&&t.endsWith('s')&&!/(ss|us|is)$/.test(t)?t.slice(0,-1):t).join(' ');
+Promise.all([fetch('krg.json').then(r=>r.json()),fetch('kak.json').then(r=>r.json())]).then(([a,b])=>{
+  KR=a.map(([e,k,o,g])=>({e,k,o,g,le:lemE(e),nk:norm(k),no:norm(k+' '+o)}));
+  KA=b.map(([e,k,o,h,u])=>({e,k,o,h,u,le:lemE(e),nk:norm(k),no:norm(k+' '+o)}));XL=true;
+  if(cur>=0)cmpBox();if(location.hash.startsWith('#all='))showAll(decodeURIComponent(location.hash.slice(5)))}).catch(()=>{});
+const HOW={b:'نووسەر خۆی ئینگلیزییەکەی نووسیوە',s:'بەراورد لەگەڵ سەرچاوە ئینگلیزییەکە',i:'زاراوەی ستانداردی ئینگلیزی'};
+function cmpBox(){
+  const box=$('cmpbox');if(!box||cur<0)return;
+  if(!XL){box.innerHTML='';return}
+  const le=lemE(D[cur].e);const kr=KR.filter(x=>x.le===le).slice(0,3),ka=KA.filter(x=>x.le===le).slice(0,2);
+  const row=(b,cls,t,o,extra)=>`<div class="row"><span class="badge ${cls}">${b}</span><span class="t">${esc(t)}</span>${o?`<span class="o">${esc(o)}</span>`:''}${extra||''}</div>`;
+  let h=`<h4>بەراورد لەگەڵ فەرهەنگەکانی تر</h4>`;
+  h+=row('سیپارەی فیزیا','s',D[cur].k||'—',D[cur].o||'');
+  h+=kr.length?kr.map(x=>row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r',x.k,x.o?('شێوەکانی تر: '+x.o):'',x.g?`<span class="o">پۆلی ${esc(x.g.replace(/ /g,'، '))}</span>`:'')).join(''):row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r','—','لەم کتێبانەدا نییە');
+  h+=ka.length?ka.map(x=>row('فەرهەنگی کاکێشان','k',x.k,x.o?('شێوەکانی تر: '+x.o):'',x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">بابەتەکە</a>`:'')).join(''):row('فەرهەنگی کاکێشان','k','—','لە بابەتەکانی کاکێشاندا نییە');
+  box.innerHTML=h;
+}
+function rankList(L,q,ku){const fq=fold(q),a=[],b=[],c=[];
+  L.forEach((r,i)=>{const f=ku?r.nk:fold(norm(r.e));if(f===(ku?q:fq))a.push(i);else if(f.startsWith(ku?q:fq))b.push(i);else if((ku?r.no:f).includes(ku?q:fq))c.push(i)});
+  return a.concat(b,c)}
+function showAll(q){
+  cur=-1;q=(q||'').trim();if(!q)return;$('sugg').hidden=true;const n=norm(q),ku=isKu(n);
+  const S=rankList(D,n,ku).slice(0,40),R=XL?rankList(KR,n,ku).slice(0,40):[],A=XL?rankList(KA,n,ku).slice(0,40):[];
+  const only=(()=>{try{return localStorage.getItem('sipara-allx')==='0'}catch(e){return false}})();
+  const item=(b,cls,hw,en,lines,i)=>`<div class="res"><div class="hd"><button class="hw" ${i!=null?`data-open="${i}"`:'disabled'}>${esc(hw||'—')}</button><span class="badge ${cls}">${b}</span><span class="en">${esc(en)}</span></div>${lines.length?`<ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}</div>`;
+  let h=[];
+  S.forEach(i=>{const r=D[i];h.push(item('سیپارەی فیزیا','s',r.k,r.e,[r.o?'شێوەکانی تر: '+esc(r.o):'',r.d?esc(r.d.replace(/\\\(.*?\\\)|\\\[.*?\\\]/gs,' … ').slice(0,140))+'…':''].filter(Boolean),i))});
+  if(!only){R.forEach(i=>{const r=KR[i];h.push(item('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r',r.k,r.e,[r.o?'شێوەکانی تر: '+esc(r.o):'',r.g?'پۆلی '+esc(r.g.replace(/ /g,'، ')):''].filter(Boolean),null))});
+    A.forEach(i=>{const r=KA[i];h.push(item('فەرهەنگی کاکێشان','k',r.k,r.e,[r.o?'شێوەکانی تر: '+esc(r.o):'',esc(HOW[r.h]||''),r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">بابەتی کاکێشان</a>`:''].filter(Boolean),null))});}
+  $('view').innerHTML=`<div class="allres"><label class="opt"><input type="checkbox" id="allx" ${only?'':'checked'}> لە هەر سێ فەرهەنگەکەدا بگەڕێ</label><div class="cnt">${h.length} ئەنجام</div>${h.join('')||'<p class="empty">هیچ ئەنجامێک نییە.</p>'}<p class="credit">سیپارەی فیزیا: وەرگێڕانی حوسێن ڕابی · فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی: زاراوەکانی کتێبەکانی وەزارەتی پەروەردەی هەرێمی کوردستان · فەرهەنگی کاکێشان: زاراوەکانی ئارمان خلیل لە kakeshan.com</p></div>`;
+  history.replaceState(null,'','#all='+encodeURIComponent(q));window.scrollTo(0,0);
+}
+document.addEventListener('change',e=>{if(e.target.id==='allx'){try{localStorage.setItem('sipara-allx',e.target.checked?'1':'0')}catch(_){}showAll($('q').value||decodeURIComponent(location.hash.slice(5)))}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){show(+b.dataset.open);window.scrollTo(0,0)}const a=e.target.closest('#sugg .all');if(a){e.preventDefault();showAll($('q').value)}});
 const STOPK=['مانای','واتای','پێناسەی','پێناسە','مانا','واتا','چییە','چیە','چی','یە','دەڵێن','بە','کوردی','لە','چۆن','ئینگلیزی','وشەی','ی','دەگوترێت','بریتییە','بریتیە','بڵێ','پێم','تکایە'];
 const STOPE=['what','is','are','the','a','an','of','does','do','mean','means','meaning','define','definition','in','kurdish','sorani','word','please','tell','me','about','explain'];
 function clean(q){q=norm(q).replace(/[؟?!.،,:؛"'«»]/g,' ');const ku=isKu(q);
@@ -395,6 +432,26 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$
 .def ol.sn{margin:0 0 .7em;padding-inline-start:1.7em}
 .def ol.sn li{margin:0 0 .45em;text-align:justify;padding-inline-start:.2em}
 .def ol.sn li::marker{color:var(--blue);font:600 .75em "Schibsted Grotesk",system-ui,sans-serif}
+</style>
+<style>
+.cmp{margin:18px 0 6px;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.cmp h4{margin:0;padding:6px 14px;background:var(--soft);font:700 19px var(--kf);color:var(--ink)}
+.cmp .row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:8px 14px;border-top:1px solid var(--rule);font-size:21px}
+.badge{font:600 15px "Schibsted Grotesk",var(--kf),sans-serif;border-radius:6px;padding:1px 9px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.badge.s{background:light-dark(#e6effa,#16304f);color:var(--blue)}.badge.k{background:light-dark(#e9f5ec,#173322);color:light-dark(#1e6b3a,#7fd3a0)}.badge.r{background:light-dark(#fbf1e2,#33270f);color:light-dark(#8a5a12,#e6b866)}
+.cmp .t{font-weight:700}.cmp .o{color:var(--mute);font-size:.85em}.cmp a{color:var(--blue);font-size:15px}
+.cmp .none{color:var(--mute);font-size:17px}
+.allres{max-width:900px;margin:auto}
+.allres .cnt{border:1.5px solid light-dark(#a9c08f,#3d5a2a);background:light-dark(#fbfdf3,#14200f);color:light-dark(#2f5d1a,#a9d48a);border-radius:12px;text-align:center;padding:8px;font-size:24px;margin:4px 0 14px}
+.allres .opt{display:flex;gap:8px;align-items:center;justify-content:flex-start;font-size:19px;margin-bottom:10px}
+.allres .opt input{width:22px;height:22px}
+.res{border-bottom:1px solid var(--rule);padding:12px 4px}
+.res .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.res .hw{font:700 34px/1.3 var(--kf);color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.res .hw[disabled]{cursor:default}
+.res .en{font-size:18px;color:var(--mute)}
+.res ul{margin:4px 0 0;padding-inline-start:22px;font-size:21px}
+#sugg .all{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--rule);background:var(--soft);padding:8px 14px;font:19px var(--kf);color:var(--blue);cursor:pointer}
 </style>
 </body>
 </html>
