@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>بەڕێوەبەری سیپارە</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--kf:"Lateef",serif;color-scheme:light dark;--bg:light-dark(#fff,#08131f);--ink:light-dark(#042C53,#E6F1FB);--text:light-dark(#2C2C2C,#d9e3ee);--blue:light-dark(#185FA5,#85B7EB);--soft:light-dark(#E6F1FB,#10263c);--rule:light-dark(#B5D4F4,#1d3a57);--mute:light-dark(#5E6B78,#93a6ba);--ok:light-dark(#1e6b3a,#7fd3a0);--bad:light-dark(#a32020,#f08a8a);--warn:light-dark(#fbf1e2,#33270f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:22px/1.8 var(--kf)}
+.en{font-family:"Schibsted Grotesk",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:.72em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:4px 14px;min-height:40px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.dan{color:var(--bad);border-color:currentColor}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{width:100%;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:4px 10px;min-height:42px}
+textarea{min-height:260px;line-height:1.9;resize:vertical}
+label{display:block;font-weight:700;color:var(--ink);margin-top:10px}
+label small{font-weight:400;color:var(--mute)}
+header{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:8px 16px}
+header h1{margin:0;font:700 30px/1.2 var(--kf);color:var(--ink)}
+header h1 a{color:inherit;text-decoration:none}
+header .sp{flex:1}
+#status{color:var(--mute)}
+.tabs{display:flex;gap:4px}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:0}
+.tabs button[aria-selected=true]{background:var(--soft);font-weight:700}
+.cnt{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:99px;background:var(--blue);color:var(--bg);font-size:.8em;text-align:center}
+main{max-width:1300px;margin:auto;padding:12px 16px}
+.cols{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.list{border:1px solid var(--rule);border-radius:10px;max-height:72vh;overflow:auto}
+.list button{display:block;width:100%;text-align:right;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:4px 12px;line-height:1.4}
+.list button[aria-current=true]{background:var(--soft)}
+.list button .en{display:block;color:var(--mute)}
+.list .ch{color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.prev{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin-top:10px;background:var(--soft)}
+.prev h3{margin:0;color:var(--ink)}
+.katex{direction:ltr;unicode-bidi:isolate}
+.card{border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.old{color:var(--bad);text-decoration:line-through}.new{color:var(--ok)}
+.note{background:var(--warn);border-radius:10px;padding:8px 14px;margin:10px 0}
+.mute{color:var(--mute)}
+pre{white-space:pre-wrap;font:inherit;margin:4px 0}
+#login{max-width:620px;margin:40px auto}
+#login ol{padding-inline-start:1.2em}
+.hide{display:none!important}
+.toast{position:fixed;top:70px;inset-inline-start:16px;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;z-index:9}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="./">سیپارەی فیزیا</a> · بەڕێوەبەر</h1>
+  <span id="status"></span>
+  <span class="sp"></span>
+  <div class="tabs hide" id="tabs" role="tablist">
+    <button role="tab" data-t="edit" aria-selected="true">دەستکاری</button>
+    <button role="tab" data-t="changes">گۆڕانکارییەکان <span class="cnt" id="nchg">0</span></button>
+    <button role="tab" data-t="sugg">پێشنیارەکان <span class="cnt" id="nsug">0</span></button>
+  </div>
+  <button class="pri hide" id="publish" disabled>بڵاوکردنەوە</button>
+  <button class="hide" id="logout">دەرچوون</button>
+</header>
+
+<section id="login">
+  <h2>چوونەژوورەوە</h2>
+  <p>ئەم پەڕەیە بۆ بەڕێوەبەرانی سیپارەیە. گۆڕانکارییەکان ڕاستەوخۆ لە GitHub پاشەکەوت دەبن، بۆیە پێویستت بە تۆکێنی GitHubی خۆتە.</p>
+  <ol>
+    <li>بچۆ بۆ <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub ← Settings ← Fine-grained tokens</a>.</li>
+    <li>لە <b>Repository access</b>دا تەنیا <span class="en">sipara-physics/sipara-physics.github.io</span> هەڵبژێرە.</li>
+    <li>لە <b>Permissions</b>دا <span class="en">Contents: Read and write</span> و <span class="en">Issues: Read and write</span> بدە.</li>
+    <li>تۆکێنەکە لێرە دابنێ.</li>
+  </ol>
+  <label for="tok">تۆکێنی GitHub</label>
+  <input id="tok" type="password" class="en" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+  <label style="font-weight:400"><input type="checkbox" id="remember" style="width:auto;min-height:0"> لەسەر ئەم ئامێرە بمێنێتەوە</label>
+  <div class="bar"><button class="pri" id="go">چوونەژوورەوە</button><span id="lerr" style="color:var(--bad)"></span></div>
+  <p class="mute">تۆکێنەکە تەنیا لە وێبگەڕەکەی تۆدا دەمێنێتەوە و بۆ هیچ شوێنێک جگە لە GitHub نانێردرێت.</p>
+</section>
+
+<main id="app" class="hide">
+  <section id="t-edit">
+    <div class="cols">
+      <div>
+        <input id="q" placeholder="گەڕان بە کوردی یان ئینگلیزی">
+        <div class="bar" style="margin:8px 0"><button id="addnew">+ زاراوەی نوێ</button><span class="mute" id="lcount"></span></div>
+        <div class="list" id="list"></div>
+      </div>
+      <div id="editor">
+        <p class="mute">زاراوەیەک لە لیستەکە هەڵبژێرە بۆ دەستکاریکردن.</p>
+      </div>
+    </div>
+  </section>
+  <section id="t-changes" class="hide"></section>
+  <section id="t-sugg" class="hide"></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const OWNER='sipara-physics',REPO='sipara-physics.github.io',BR='main',API='https://api.github.com',FULL=OWNER+'/'+REPO;
+const DRAFT='sipara-admin-draft',TK='sipara-admin-token';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=['e','k','o','y','s','v','d','im'];
+let TOKEN='',BASE='',BASETREE='',ORIG=[],LINKS=[],EDITS=new Map(),SUGG=[],cur=null,newN=0;
+
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function status(m){$('status').textContent=m}
+
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{'Authorization':'Bearer '+TOKEN,'X-GitHub-Api-Version':'2022-11-28','Accept':opt.accept||'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error(r.status+' '+m);er.status=r.status;throw er}
+  return opt.raw?r.text():r.json();
+}
+function b64(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+
+/* ---------- login ---------- */
+$('go').onclick=async()=>{TOKEN=$('tok').value.trim();if(!TOKEN)return;$('lerr').textContent='';$('go').disabled=true;
+  try{const r=await gh('/repos/'+FULL);if(!r.permissions||!r.permissions.push)throw new Error('ئەم تۆکێنە مافی نووسینی لەسەر ئەم کۆگایە نییە.');
+    ($('remember').checked?localStorage:sessionStorage).setItem(TK,TOKEN);await start()}
+  catch(e){$('lerr').textContent=e.status===401?'تۆکێنەکە هەڵەیە یان بەسەرچووە.':e.message;TOKEN=''}
+  $('go').disabled=false};
+$('tok').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('logout').onclick=()=>{if(EDITS.size&&!confirm('گۆڕانکارییە بڵاونەکراوەکان لەسەر ئەم ئامێرە پاشەکەوت کراون. دەرچیت؟'))return;localStorage.removeItem(TK);sessionStorage.removeItem(TK);location.reload()};
+
+async function start(){
+  $('login').classList.add('hide');$('app').classList.remove('hide');['tabs','publish','logout'].forEach(i=>$(i).classList.remove('hide'));
+  await loadData();loadDraft();renderList();updCount();loadSugg();
+}
+async function loadData(){
+  status('بارکردنی فەرهەنگەکە…');
+  const ref=await gh(`/repos/${FULL}/git/ref/heads/${BR}`);BASE=ref.object.sha;
+  const cm=await gh(`/repos/${FULL}/git/commits/${BASE}`);BASETREE=cm.tree.sha;
+  const tr=await gh(`/repos/${FULL}/git/trees/${BASETREE}`);
+  const sha=n=>(tr.tree.find(x=>x.path===n)||{}).sha;
+  const [dj,lj]=await Promise.all([gh(`/repos/${FULL}/git/blobs/${sha('dic.json')}`,{accept:'application/vnd.github.raw',raw:true}),gh(`/repos/${FULL}/git/blobs/${sha('links.json')}`,{accept:'application/vnd.github.raw',raw:true})]);
+  ORIG=JSON.parse(dj);LINKS=JSON.parse(lj);
+  status(ORIG.length.toLocaleString('en')+' زاراوە · کۆتا وەشان '+BASE.slice(0,7));
+}
+
+/* ---------- working copy ---------- */
+const rowOf=id=>EDITS.has(id)?EDITS.get(id).now:(id[0]==='i'?ORIG[+id.slice(1)]:null);
+const origOf=id=>id[0]==='i'?ORIG[+id.slice(1)]:null;
+function allIds(){const a=ORIG.map((_,i)=>'i'+i);for(const id of EDITS.keys())if(id[0]==='n')a.push(id);return a.filter(id=>rowOf(id))}
+function saveDraft(){const o=[...EDITS].map(([id,v])=>[id,v.orig,v.now]);try{localStorage.setItem(DRAFT,JSON.stringify({base:BASE,edits:o,n:newN}))}catch(e){}}
+function loadDraft(){let d;try{d=JSON.parse(localStorage.getItem(DRAFT))}catch(e){}if(!d||!d.edits||!d.edits.length)return;
+  let lost=0;newN=d.n||0;
+  for(const [id,orig,now] of d.edits){
+    if(id[0]==='n'){EDITS.set(id,{orig:null,now});continue}
+    let i=+id.slice(1);const js=JSON.stringify(orig);
+    if(JSON.stringify(ORIG[i])!==js){i=ORIG.findIndex(r=>JSON.stringify(r)===js)}
+    if(i<0){lost++;continue}EDITS.set('i'+i,{orig,now})}
+  toast(EDITS.size+' گۆڕانکاریی بڵاونەکراو گەڕێنرانەوە'+(lost?` · ${lost} دانەیان لە GitHub گۆڕدراون و نەگەڕێنرانەوە`:''));
+}
+function setEdit(id,now){const o=origOf(id);
+  if(o&&now&&JSON.stringify(o)===JSON.stringify(now))EDITS.delete(id);
+  else if(!o&&!now)EDITS.delete(id);
+  else EDITS.set(id,{orig:o,now});
+  saveDraft();updCount();renderList()}
+function updCount(){$('nchg').textContent=EDITS.size;$('publish').disabled=!EDITS.size}
+
+/* ---------- list ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[\u064B-\u065F\u200c\u200d]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+function renderList(){const q=norm($('q').value);let ids=allIds();
+  if(q){const sc=id=>{const r=rowOf(id),e=norm(r[0]),k=norm(r[1]),o=norm(r[2]);if(e===q||k===q)return 0;if(e.startsWith(q)||k.startsWith(q))return 1;if(e.includes(q)||k.includes(q)||o.includes(q))return 2;if(norm(r[6]).includes(q))return 3;return 9};
+    ids=ids.map(id=>[sc(id),id]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+  else ids=[...[...EDITS.keys()].filter(id=>rowOf(id)),...ids.filter(id=>!EDITS.has(id))];
+  $('lcount').textContent=ids.length.toLocaleString('en')+' ئەنجام';
+  $('list').innerHTML=ids.slice(0,150).map(id=>{const r=rowOf(id);return `<button data-id="${id}" aria-current="${id===cur}">${EDITS.has(id)?'<span class="ch">● </span>':''}${esc(r[1]||'—')}<span class="en">${esc(r[0])}</span></button>`}).join('')}
+$('q').oninput=renderList;
+$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)openEntry(b.dataset.id)};
+$('addnew').onclick=()=>{const id='n'+(++newN);EDITS.set(id,{orig:null,now:['','','','','',1,'']});saveDraft();updCount();openEntry(id,true)};
+
+/* ---------- editor ---------- */
+function openEntry(id,fresh){cur=id;showTab('edit');const r=rowOf(id),o=origOf(id);
+  $('editor').innerHTML=`
+  ${o?'':'<div class="note">زاراوەی نوێ. دوای پاشەکەوتکردن لە لیستی گۆڕانکارییەکاندا دەردەکەوێت.</div>'}
+  <div class="grid2">
+    <div><label>زاراوەی ئینگلیزی</label><input id="f0" class="en" dir="ltr" style="font-size:18px" value="${esc(r[0])}"></div>
+    <div><label>زاراوەی کوردی</label><input id="f1" value="${esc(r[1])}"></div>
+    <div><label>شێوەکانی تر <small>(بە ، جیا بکەرەوە)</small></label><input id="f2" value="${esc(r[2])}"></div>
+    <div><label>هاوواتا <small>(ئینگلیزی)</small></label><input id="f3" class="en" dir="ltr" style="font-size:18px" value="${esc(r[3])}"></div>
+    <div><label>بڕوانە <small>(ناوی زاراوەیەکی تر بە ئینگلیزی)</small></label><input id="f4" class="en" dir="ltr" style="font-size:18px" value="${esc(r[4])}"></div>
+    <div><label>بەرگ</label><select id="f5"><option value="1">بەرگی 1 (A–P)</option><option value="2">بەرگی 2 (Q–Z)</option><option value="0">لە ناو پێناسەکانەوە</option></select></div>
+  </div>
+  <label>پێناسە <small>(هاوکێشە: <span class="en">\\( … \\)</span> یان <span class="en">\\[ … \\]</span>)</small></label>
+  <textarea id="f6">${esc(r[6])}</textarea>
+  <label>وێنەکان <small>(ناوی پەڕگەکان لە بوخچەی <span class="en">img/</span>، بە , جیا بکەرەوە)</small></label>
+  <input id="f7" class="en" dir="ltr" style="font-size:18px" value="${esc((r[7]||[]).join(', '))}">
+  <div class="bar">
+    <button class="pri" id="save">پاشەکەوتکردن</button>
+    ${EDITS.has(id)?'<button id="revert">گەڕاندنەوە بۆ پێشوو</button>':''}
+    ${o?'<button class="dan" id="del">سڕینەوەی زاراوەکە</button>':'<button class="dan" id="del">لابردنی ئەم زاراوە نوێیە</button>'}
+    <span class="mute">پاشەکەوتکردن تەنیا لەم ئامێرەیە؛ بۆ ئەوەی لە ماڵپەڕەکەدا دەربکەوێت «بڵاوکردنەوە» دابگرە.</span>
+  </div>
+  <div class="prev" id="prev"></div>`;
+  $('f5').value=String(r[5]);
+  for(let i=0;i<8;i++)$('f'+i).oninput=preview;preview();
+  if(!o)$('f0').addEventListener('input',()=>{const c=($('f0').value[0]||'a').toLowerCase();$('f5').value=c>='q'?'2':'1'});
+  $('save').onclick=()=>{const n=readForm();if(!n[0]){toast('زاراوەی ئینگلیزی پێویستە');return}
+    const dup=allIds().find(x=>x!==id&&norm(rowOf(x)[0])===norm(n[0]));if(dup&&!confirm('زاراوەیەکی تر هەمان ناوی ئینگلیزیی هەیە. هەر پاشەکەوتی بکەم؟'))return;
+    setEdit(id,n);toast('پاشەکەوت کرا');openEntry(id)};
+  if($('revert'))$('revert').onclick=()=>{EDITS.delete(id);saveDraft();updCount();renderList();if(origOf(id))openEntry(id);else{cur=null;$('editor').innerHTML=''}};
+  $('del').onclick=()=>{if(!confirm(o?'ئەم زاراوەیە دەسڕدرێتەوە (دوای بڵاوکردنەوە). دڵنیایت؟':'ئەم زاراوە نوێیە لادەبرێت. دڵنیایت؟'))return;
+    if(o)setEdit(id,null);else{EDITS.delete(id);saveDraft();updCount();renderList()}cur=null;$('editor').innerHTML='<p class="mute">'+(o?'بۆ سڕینەوە دیاری کرا. دەتوانیت لە «گۆڕانکارییەکان»دا بیگەڕێنیتەوە.':'لابرا.')+'</p>'};
+  renderList();if(fresh)$('f0').focus();
+}
+function readForm(){const v=i=>$('f'+i).value.trim();const im=v(7).split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+  const o=v(2).split(/[،,]/).map(s=>s.trim()).filter(Boolean).join('، ');
+  const r=[v(0),v(1),o,v(3),v(4),+v(5),$('f6').value.trim()];if(im.length)r.push(im);return r}
+function preview(){const r=readForm();
+  $('prev').innerHTML=`<h3>${esc(r[1]||'—')} <span class="en">${esc(r[0])}</span></h3>${r[2]?`<div class="mute">شێوەکانی تر: ${esc(r[2])}</div>`:''}${r[6].split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${(r[7]||[]).map(n=>`<img src="img/${encodeURIComponent(n)}" alt="" style="max-width:260px;margin:4px">`).join('')}`;
+  try{renderMathInElement($('prev'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'})}catch(e){}}
+
+/* ---------- changes ---------- */
+function renderChanges(){const s=$('t-changes');
+  if(!EDITS.size){s.innerHTML='<p class="mute">هیچ گۆڕانکارییەکی بڵاونەکراو نییە.</p>';return}
+  s.innerHTML='<p>ئەم گۆڕانکارییانە هێشتا بڵاو نەکراونەتەوە. بۆ ناردنیان بۆ ماڵپەڕەکە «بڵاوکردنەوە» دابگرە.</p>'+[...EDITS].map(([id,{orig,now}])=>{
+    const kind=!orig?'<b class="new">زاراوەی نوێ</b>':!now?'<b class="old" style="text-decoration:none">سڕینەوە</b>':'<b>دەستکاری</b>';
+    const lab=['ئینگلیزی','کوردی','شێوەکانی تر','هاوواتا','بڕوانە','بەرگ','پێناسە','وێنەکان'];
+    const rows=orig&&now?F.map((_,i)=>{const a=JSON.stringify(orig[i]??''),b=JSON.stringify(now[i]??'');if(a===b)return'';const show=x=>Array.isArray(x)?x.join(', '):String(x??'');
+      return `<div><span class="mute">${lab[i]}:</span> <span class="old">${esc(show(orig[i]))}</span> ← <span class="new">${esc(show(now[i]))}</span></div>`}).join(''):'';
+    const r=now||orig;return `<div class="card">${kind} · ${esc(r[1]||'—')} <span class="en">${esc(r[0])}</span>${rows}<div class="bar"><button data-open="${id}">کردنەوە</button><button data-undo="${id}">هەڵوەشاندنەوە</button></div></div>`}).join('');
+}
+$('t-changes').onclick=e=>{const o=e.target.dataset.open,u=e.target.dataset.undo;
+  if(o){if(rowOf(o))openEntry(o);else toast('ئەم زاراوەیە بۆ سڕینەوە دیاری کراوە؛ سەرەتا هەڵیبوەشێنەوە.')}
+  if(u){EDITS.delete(u);saveDraft();updCount();renderList();renderChanges()}};
+
+/* ---------- build output & publish ---------- */
+function buildOutput(){
+  const out=[];ORIG.forEach((r,i)=>{const n=rowOf('i'+i);if(n)out.push(n)});
+  const news=[...EDITS].filter(([id,v])=>id[0]==='n'&&v.now).map(([,v])=>v.now);
+  for(const n of news){const k=n[0].toLowerCase();let j=out.findIndex(r=>r[0].toLowerCase()>k);if(j<0)j=out.length;out.splice(j,0,n)}
+  const L=LINKS.map(x=>[...x]),has=(k,e)=>L.findIndex(x=>x[0]===k&&x[1]===e);
+  for(const [id,{orig,now}] of EDITS){
+    let was=false;if(orig&&orig[1]){const j=has(orig[1],orig[0]);if(j>=0){L.splice(j,1);was=true}}
+    if(now&&now[1]&&now[6]&&(was||!orig)&&now[1].length>=4&&has(now[1],now[0])<0)L.push([now[1],now[0]])}
+  return {dic:JSON.stringify(out),links:JSON.stringify(L),count:out.length};
+}
+$('publish').onclick=async()=>{
+  const msg=prompt('کورتەیەک لەسەر ئەم گۆڕانکارییانە (بۆ مێژووی GitHub):',[...EDITS.values()].slice(0,3).map(v=>(v.now||v.orig)[0]).join('، ')+(EDITS.size>3?' …':''));
+  if(msg===null)return;$('publish').disabled=true;status('بڵاوکردنەوە…');
+  try{const o=buildOutput();
+    const [b1,b2]=await Promise.all([gh(`/repos/${FULL}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64(o.dic),encoding:'base64'})}),gh(`/repos/${FULL}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64(o.links),encoding:'base64'})})]);
+    const t=await gh(`/repos/${FULL}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:BASETREE,tree:[{path:'dic.json',mode:'100644',type:'blob',sha:b1.sha},{path:'links.json',mode:'100644',type:'blob',sha:b2.sha}]})});
+    const c=await gh(`/repos/${FULL}/git/commits`,{method:'POST',body:JSON.stringify({message:'Admin: '+(msg||'dictionary edits'),tree:t.sha,parents:[BASE]})});
+    await gh(`/repos/${FULL}/git/refs/heads/${BR}`,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:false})});
+    const n=EDITS.size;BASE=c.sha;BASETREE=t.sha;ORIG=JSON.parse(o.dic);LINKS=JSON.parse(o.links);EDITS.clear();localStorage.removeItem(DRAFT);cur=null;
+    updCount();renderList();renderChanges();$('editor').innerHTML='<p class="mute">بڵاو کرایەوە.</p>';
+    status(ORIG.length.toLocaleString('en')+' زاراوە · کۆتا وەشان '+BASE.slice(0,7));
+    toast(n+' گۆڕانکاری بڵاو کرایەوە. ماڵپەڕەکە لە ماوەی یەک دوو خولەکدا نوێ دەبێتەوە.');
+  }catch(e){
+    if(e.status===422)alert('لەو کاتەوەی ئەم پەڕەیەت کردەوە، کەسێکی تر گۆڕانکاریی لە GitHub کردووە. گۆڕانکارییەکانت پاشەکەوت کراون؛ پەڕەکە نوێ بکەرەوە و دووبارە «بڵاوکردنەوە» دابگرەوە.');
+    else alert('بڵاوکردنەوە سەرنەکەوت: '+e.message);
+    status('بڵاو نەکرایەوە');updCount()}
+};
+
+/* ---------- suggestions ---------- */
+async function loadSugg(){try{const a=await gh(`/repos/${FULL}/issues?state=open&per_page=100`);
+  SUGG=a.filter(x=>!x.pull_request&&x.title.startsWith('پێشنیار:'));$('nsug').textContent=SUGG.length;renderSugg()}catch(e){$('t-sugg').innerHTML='<p class="mute">پێشنیارەکان بار نەکران ('+esc(e.message)+'). ڕەنگە تۆکێنەکە مافی Issuesی نەبێت.</p>'}}
+function renderSugg(){const s=$('t-sugg');
+  if(!SUGG.length){s.innerHTML='<p class="mute">هیچ پێشنیارێکی کراوە نییە.</p>';return}
+  s.innerHTML=SUGG.map(x=>{const m=x.title.match(/^پێشنیار:\s*(.+?)\s*→\s*(.+)$/);
+    return `<div class="card"><b>${esc(m?m[2]:x.title)}</b> <span class="en">${esc(m?m[1]:'')}</span> <span class="mute">· لە لایەن <span class="en">${esc(x.user?.login||'')}</span> · <a href="${esc(x.html_url)}" target="_blank" rel="noopener">#${x.number}</a></span>
+    <pre>${esc(x.body||'')}</pre><div class="bar">${m?`<button class="pri" data-apply="${x.number}">کردنەوەی زاراوەکە و دانانی پێشنیارەکە</button>`:''}<button data-close="${x.number}" data-r="completed">داخستن: جێبەجێ کرا</button><button data-close="${x.number}" data-r="not_planned">داخستن: ڕەت کرایەوە</button></div></div>`}).join('')}
+$('t-sugg').onclick=async e=>{const a=e.target.dataset.apply,c=e.target.dataset.close;
+  if(a){const x=SUGG.find(s=>s.number==a),m=x.title.match(/^پێشنیار:\s*(.+?)\s*→\s*(.+)$/);
+    const id=allIds().find(i=>norm(rowOf(i)[0])===norm(m[1]));if(!id){toast('ئەم زاراوەیە لە فەرهەنگەکەدا نەدۆزرایەوە');return}
+    openEntry(id);const old=$('f1').value;$('f1').value=m[2].trim();preview();
+    if(old&&old!==m[2].trim()&&!$('f2').value.split('،').map(s=>s.trim()).includes(old))$('f2').value=[old,$('f2').value].filter(Boolean).join('، ');
+    toast('پێشنیارەکە دانرا؛ سەیری بکە و «پاشەکەوتکردن» دابگرە')}
+  if(c){if(!confirm('ئەم پێشنیارە لە GitHub دادەخرێت. دڵنیایت؟'))return;e.target.disabled=true;
+    try{await gh(`/repos/${FULL}/issues/${c}`,{method:'PATCH',body:JSON.stringify({state:'closed',state_reason:e.target.dataset.r})});SUGG=SUGG.filter(s=>s.number!=c);$('nsug').textContent=SUGG.length;renderSugg();toast('داخرا')}
+    catch(er){alert('دانەخرا: '+er.message);e.target.disabled=false}}};
+
+/* ---------- tabs ---------- */
+function showTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ['edit','changes','sugg'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==t));if(t==='changes')renderChanges();if(t==='sugg')renderSugg()}
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)};
+
+/* ---------- auto login ---------- */
+TOKEN=sessionStorage.getItem(TK)||localStorage.getItem(TK)||'';
+if(TOKEN)start().catch(e=>{TOKEN='';$('app').classList.add('hide');$('login').classList.remove('hide');$('lerr').textContent='چوونەژوورەوە سەرنەکەوت: '+e.message});
+</script>
+</body>
+</html>
