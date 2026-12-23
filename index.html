@@ -30,32 +30,24 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.topline{border-bottom:1px solid var(--rule);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.hd5{border-bottom:1px solid var(--rule);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg)}
 .wrap{max-width:1240px;margin:auto}
-.topline .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
-.topline .tr{font-size:21px;color:var(--ink)}
-.topline .tr b{font-weight:700}
-.topline .ox{font-size:17px;color:var(--blue)}
-.hero{text-align:center;padding:26px 16px 24px;border-bottom:2px solid var(--ink)}
-.hero h1{margin:0;font:700 clamp(44px,7vw,64px)/1.1 var(--kf);color:var(--ink)}
-.hero .p{font-size:clamp(22px,3vw,28px);color:var(--blue);margin:2px 0 16px}
-.search{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;border:2px solid var(--rule);border-radius:99px;padding:4px 22px;background:var(--bg);box-shadow:0 0 0 6px var(--soft)}
-.search:focus-within{border-color:var(--blue)}
-.search svg{flex:none;color:var(--blue)}
-#q{flex:1;border:0;background:none;font:26px var(--kf);color:var(--ink);padding:8px 0;min-height:54px;outline:none}
+.hd5 .wrap{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.hd5 h1{margin:0;font:700 clamp(28px,4vw,36px)/1.1 var(--kf);color:var(--ink);white-space:nowrap}
+.hd5 h1 span{font-size:.6em;font-weight:400;color:var(--blue)}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--ink);padding:2px 4px}
+.search svg{flex:none;color:var(--ink)}
+#q{flex:1;border:0;background:none;font:25px var(--kf);color:var(--ink);padding:6px 0;min-height:48px;outline:none}
 #q::placeholder{color:var(--mute)}
-.bbtn{flex:none;border:1px solid var(--rule);background:none;border-radius:99px;font:18px var(--kf);color:var(--blue);padding:4px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
+.bbtn{flex:none;border:1px solid var(--rule);background:none;border-radius:99px;font:18px var(--kf);color:var(--ink);padding:4px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
 .bbtn:hover{background:var(--soft)}
-.hero .under{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
 #count{font-size:15px;color:var(--mute)}
 </style>
-<div class="topline"><div class="wrap"><span class="tr"><b>وەرگێڕانی حوسێن ڕابی</b> · <span class="ox">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></span></span><button id="theme" class="bbtn" type="button" aria-label="ڕووناک یان تاریک"></button></div></div>
-<header class="hero">
-<h1>سیپارەی فیزیا</h1>
-<div class="p">(فەرهەنگی فیزیا)</div>
-<label class="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"></label>
-<div class="under"><button id="rnd" class="bbtn" type="button">وشەی هەڕەمەکی</button><span id="count">باردەکرێت…</span></div>
-</header>
+<header class="hd5"><div class="wrap">
+<h1>سیپارەی فیزیا <span>(فەرهەنگی فیزیا)</span></h1>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"></label>
+<button id="rnd" class="bbtn" type="button">وشەی هەڕەمەکی</button><button id="theme" class="bbtn" type="button" aria-label="ڕووناک یان تاریک"></button><span id="count">باردەکرێت…</span>
+</div></header>
 
 <style>
 .az{border-bottom:1px solid var(--rule)}
@@ -66,12 +58,15 @@ button,input{font:inherit;color:inherit}
 
 
 <style>
-main{max-width:1240px;margin:auto;padding:26px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:34px;align-items:start}
+main{max-width:1400px;margin:auto;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:0;align-items:start}
+article{background:light-dark(#FAFAF7,#0d1823);padding:40px clamp(18px,7vw,120px) 50px;min-height:calc(100dvh - 80px)}
+.crtop{text-align:center;font-size:19px;color:var(--mute);margin:0}
+.rule{width:80px;height:2px;background:var(--ink);margin:6px auto 22px}
 article{min-height:60vh}
-.ehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
-.kt{margin:0;font:700 clamp(36px,5vw,50px)/1.25 var(--kf);color:var(--ink)}
+.ehead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin-top:12px}
+.kt{margin:0;font:700 clamp(44px,6vw,66px)/1.25 var(--kf);color:var(--ink)}
 .et{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--blue)}
-.meta{font-size:17px;color:var(--mute);margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.meta{font-size:17px;color:var(--mute);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
 .meta b{color:var(--text);font-weight:700}
 .see{border:0;background:none;padding:0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .def p{margin:0 0 .7em;text-align:justify}
@@ -79,14 +74,14 @@ article{min-height:60vh}
 .tbl{white-space:pre-wrap;font-size:15px;line-height:1.7;border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;margin:0 0 .8em}
 .credit{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:18px;padding-top:8px}
 .empty{color:var(--mute)}
-#list{border-inline-start:1px solid var(--rule);max-height:calc(100dvh - 40px);overflow:auto;position:sticky;top:16px}
+#list{border-inline-start:1px solid var(--rule);max-height:100dvh;overflow:auto;position:sticky;top:0;padding-top:8px}
 #list button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:6px 16px;cursor:pointer;text-align:start;min-height:42px;align-items:center;color:var(--text)}
 #list button:hover{background:var(--soft)}
 #list button[aria-current]{background:var(--soft);color:var(--ink);font-weight:700}
 #list .k{font-size:20px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #list .e{font-size:14px;flex:none;max-width:55%;color:var(--blue);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .more{color:var(--mute);font-size:14px;padding:10px 16px}
-@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{position:static;max-height:none;border:0;border-top:1px solid var(--rule)}article{min-height:0}}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);gap:0}article{padding:24px 16px 30px}#list{position:static;max-height:none;border:0;border-top:1px solid var(--rule)}article{min-height:0}}
 </style>
 <main>
 <article id="view"><p class="empty">وشەیەک بنووسە یان لە لیستەکە هەڵیبژێرە.</p></article>
@@ -132,7 +127,7 @@ function defHtml(t){
 function show(i,keep){
   cur=i;const r=D[i];
   const vol=r.v===1?'بەرگی 1 · A–P':r.v===2?'بەرگی 2 · Q–Z':'لە ناو پێناسەکانەوە';
-  $('view').innerHTML=`<div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div>
+  $('view').innerHTML=`<p class="crtop">وەرگێڕانی حوسێن ڕابی · فەرهەنگی فیزیای ئۆکسفۆرد</p><div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div><div class="rule"></div>
   <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
   <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
   <p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>`;
