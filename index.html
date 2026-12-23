@@ -216,14 +216,24 @@ function para(p){return p.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map((x,i)
 function senses(p){
   const spans=[];p.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g,(m,o)=>{spans.push([o,o+m.length]);return m});
   const inMath=o=>spans.some(([a,b])=>o>=a&&o<b);
-  const re=/(^|[\s(،؛:])(\d{1,2})\.\s/g;let m,want=1;const cuts=[];
+  const re=/(^|[\s(،؛:])(\d{1,2})(?:\.|\s?-)\s/g;let m,want=1;const cuts=[];
   while((m=re.exec(p))){const at=m.index+m[1].length;if(inMath(at))continue;if(+m[2]===want){cuts.push(at);want++}}
   if(cuts.length<2)return `<p>${para(p)}</p>`;
   const intro=p.slice(0,cuts[0]).trim();let h=intro?`<p>${para(intro)}</p>`:'';h+='<ol class="sn">';
-  cuts.forEach((c,j)=>{const end=j+1<cuts.length?cuts[j+1]:p.length;const item=p.slice(c,end).replace(/^\d{1,2}\.\s*/,'').trim();h+=`<li>${para(item)}</li>`});
+  cuts.forEach((c,j)=>{const end=j+1<cuts.length?cuts[j+1]:p.length;const item=p.slice(c,end).replace(/^\d{1,2}(?:\.|\s?-)\s*/,'').trim();h+=`<li>${para(item)}</li>`});
   return h+'</ol>';
 }
+function joinNum(t){
+  const P=(t||'').split('\n'),out=[];const isT=x=>x.startsWith('[جەدوەل]')||x.includes(' | ');
+  for(const p of P){const m=p.match(/^\s*(\d{1,2})(?:\.|\s?-)\s/);
+    if(m&&+m[1]>1&&out.length){const rx=new RegExp('(^|[\\s(،؛:])'+(+m[1]-1)+'(?:\\.|\\s?-)\\s');
+      let j=-1;for(let k=out.length-1;k>=Math.max(0,out.length-8);k--){if(isT(out[k]))break;if(rx.test(out[k])){j=k;break}}
+      if(j>=0){const merged=out.splice(j).concat([p.trim()]).join(' ');out.push(merged);continue}}
+    out.push(p)}
+  return out.join('\n');
+}
 function defHtml(t){
+  t=joinNum(t);
   let h='',inT=false,buf=[];
   const flush=()=>{if(inT){h+=`<div class="tbl" dir="auto">${lat(buf.join('\n'))}</div>`;inT=false}};
   for(const p of (t||'').split('\n')){
