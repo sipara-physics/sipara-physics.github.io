@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سیپارەی فیزیا</title>
 <meta name="claude:search" content="Sipara (سیپارەی فیزیا), an English to Kurdish Sorani physics dictionary with about 4,700 terms and Kurdish definitions. Search in English or Kurdish, browse by letter, or open a random word to read its Kurdish term, alternatives and full definition. White paper with navy ink and thin ruled lines, like a printed scholarly dictionary.">
-<script>try{const t=localStorage.getItem("sipara-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem("sipara-theme");if(t)document.documentElement.dataset.theme=t;const f=JSON.parse(localStorage.getItem("sipara-font")||"null");if(f){document.documentElement.style.setProperty("--kf",'"'+f.n+'",serif');if(f.u){const l=document.createElement("link");l.rel="stylesheet";l.href=f.u;document.head.appendChild(l)}}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#042C53">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#08131f);--ink:light-dark(#042C53,#E6F1FB);--text:light-dark(#2C2C2C,#d9e3ee);--blue:light-dark(#185FA5,#85B7EB);--soft:light-dark(#E6F1FB,#10263c);--rule:light-dark(#B5D4F4,#1d3a57);--mute:light-dark(#5E6B78,#93a6ba)}
+:root{--kf:"Amiri",serif;color-scheme:light dark;--bg:light-dark(#fff,#08131f);--ink:light-dark(#042C53,#E6F1FB);--text:light-dark(#2C2C2C,#d9e3ee);--blue:light-dark(#185FA5,#85B7EB);--soft:light-dark(#E6F1FB,#10263c);--rule:light-dark(#B5D4F4,#1d3a57);--mute:light-dark(#5E6B78,#93a6ba)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text);font:19px/2 "Amiri",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:19px/2 var(--kf);overflow-x:clip}
 .en{font-family:"Schibsted Grotesk",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -33,23 +33,25 @@ button,input{font:inherit;color:inherit}
 header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inset-top)) 16px 18px}
 .wrap{max-width:1240px;margin:auto}
 .hrow{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
-.brand h1{margin:0;font:700 clamp(38px,6vw,52px)/1.1 "Amiri",serif;color:var(--ink)}
+.brand h1{margin:0;font:700 clamp(38px,6vw,52px)/1.1 var(--kf);color:var(--ink)}
 .brand .paren{font-size:.55em;font-weight:400;color:var(--blue)}
 .brand .cr{margin:2px 0 0;font-size:20px;color:var(--ink);line-height:1.5}
 .brand .cr2{margin:0;font-size:15px;color:var(--blue);line-height:1.6}
 .search{flex:1 1 380px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--blue);padding:4px 2px}
 .search svg{flex:none;color:var(--blue)}
-#q{flex:1;border:0;background:none;font:19px "Amiri",serif;color:var(--ink);padding:8px 0;min-height:46px;outline:none}
+#q{flex:1;border:0;background:none;font:19px var(--kf);color:var(--ink);padding:8px 0;min-height:46px;outline:none}
 #q::placeholder{color:var(--mute)}
-#theme{flex:none;border:1px solid var(--rule);background:none;border-radius:99px;font:15px "Amiri",serif;color:var(--blue);padding:4px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
-#rnd{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;font:15px "Amiri",serif;color:var(--blue);padding:4px 12px;min-height:40px;cursor:pointer}
+#theme{flex:none;border:1px solid var(--rule);background:none;border-radius:99px;font:15px var(--kf);color:var(--blue);padding:4px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.fontpick{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--blue)}
+#font{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:99px;font:15px var(--kf);padding:4px 10px;min-height:40px;cursor:pointer}
+#rnd{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;font:15px var(--kf);color:var(--blue);padding:4px 12px;min-height:40px;cursor:pointer}
 .sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
 .hist button{border:0;background:none;color:var(--blue);font-size:14px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 <header><div class="wrap">
 <div class="hrow">
 <div class="brand"><h1>سیپارەی فیزیا <span class="paren">(فەرهەنگی فیزیا)</span></h1><p class="cr"><b>وەرگێڕانی حوسێن ڕابی</b></p><p class="cr2">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></p></div>
-<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label><button id="theme" type="button" aria-label="ڕووناک یان تاریک"></button>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label><button id="theme" type="button" aria-label="ڕووناک یان تاریک"></button><label class="fontpick"><span>فۆنت</span><select id="font" aria-label="فۆنت"></select></label>
 </div>
 <div class="sub"><span id="count">باردەکرێت…</span><span class="hist" id="hist"></span></div>
 </div></header>
@@ -66,7 +68,7 @@ header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inse
 main{max-width:1240px;margin:auto;padding:26px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:34px;align-items:start}
 article{min-height:60vh}
 .ehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
-.kt{margin:0;font:700 clamp(36px,5vw,50px)/1.25 "Amiri",serif;color:var(--ink)}
+.kt{margin:0;font:700 clamp(36px,5vw,50px)/1.25 var(--kf);color:var(--ink)}
 .et{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--blue)}
 .meta{font-size:15px;color:var(--mute);margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:4px 18px}
 .meta b{color:var(--text);font-weight:700}
@@ -146,6 +148,12 @@ const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dar
 const setTL=()=>{$('theme').textContent=dark()?'☀ ڕووناک':'☾ تاریک';$('theme').setAttribute('aria-pressed',dark())};
 $('theme').addEventListener('click',()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sipara-theme',t)}catch(e){}setTL()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',setTL);setTL();
+const FONTS=[["Amiri","ئەمیری (کلاسیک)",""],["Noto Naskh Arabic","نەسخ","Noto+Naskh+Arabic:wght@400;700"],["Scheherazade New","شەهرەزاد","Scheherazade+New:wght@400;700"],["Vazirmatn","وەزیر (مۆدێرن)","Vazirmatn:wght@400;700"],["Noto Sans Arabic","سانس","Noto+Sans+Arabic:wght@400;700"],["Noto Kufi Arabic","کوفی","Noto+Kufi+Arabic:wght@400;700"],["Lateef","لەتیف","Lateef:wght@400;700"]];
+const fsel=$('font');fsel.innerHTML=FONTS.map(([n,l])=>`<option value="${n}" style="font-family:'${n}'">${l}</option>`).join('');
+try{const f=JSON.parse(localStorage.getItem('sipara-font')||'null');if(f)fsel.value=f.n}catch(e){}
+fsel.addEventListener('change',()=>{const f=FONTS.find(x=>x[0]===fsel.value);const u=f[2]?'https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap':'';
+ if(u&&!document.querySelector(`link[href="${u}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
+ document.documentElement.style.setProperty('--kf',`"${f[0]}",serif`);try{localStorage.setItem('sipara-font',JSON.stringify({n:f[0],u}))}catch(e){}});
 $('az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button data-l="${c.toLowerCase()}" aria-pressed="false">${c}</button>`).join('');
 $('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=letter===b.dataset.l?'':b.dataset.l;$('q').value='';markAZ();renderList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
