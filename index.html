@@ -113,7 +113,8 @@ function search(q){
   D.forEach((r,i)=>{const f=ku?r.nk:r.fe,t=ku?q:fq;
     if(f===t)a.push(i);else if(f.startsWith(t))b.push(i);else if(f.includes(t))c.push(i);
     else if(ku?r.no.includes(q):r.ns.includes(fq))d.push(i)});
-  b.sort((x,y)=>D[x].ne.length-D[y].ne.length);
+  const rank=x=>(D[x].d?0:1000)+(D[x].v?0:500)+(ku?D[x].nk.length:D[x].ne.length);
+  [a,b,c,d].forEach(g=>g.sort((x,y)=>rank(x)-rank(y)));
   return a.concat(b,c,d);
 }
 let act=-1;
