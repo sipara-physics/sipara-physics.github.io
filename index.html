@@ -95,6 +95,31 @@ article{min-height:60vh}
 
 </main>
 
+<style>
+#chatbtn{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:20px var(--kf);padding:10px 18px;min-height:52px;cursor:pointer;box-shadow:0 6px 20px rgb(0 0 0 / .2)}
+#chat{position:fixed;left:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:31;width:min(420px,calc(100vw - 36px));height:min(580px,calc(100dvh - 120px));background:var(--bg);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 40px rgb(0 0 0 / .22);display:flex;flex-direction:column;overflow:hidden}
+#chat[hidden]{display:none}
+#chat .ch{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--ink);color:var(--bg);font-size:21px}
+#chat .ch button{border:0;background:none;color:inherit;font-size:24px;min-width:44px;min-height:40px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:light-dark(#FAFAF7,#0d1823)}
+.m{max-width:88%;padding:8px 12px;border-radius:14px;font-size:21px;line-height:1.7;overflow-wrap:anywhere}
+.m.u{align-self:flex-start;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.m.b{align-self:flex-end;background:var(--bg);border:1px solid var(--rule);border-bottom-left-radius:4px}
+.m.b .t{font-weight:700;color:var(--ink);font-size:23px}
+.m.b .x{font-size:15px;color:var(--blue)}
+.m.b p{margin:.3em 0;text-align:justify}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button,.m.b .more{border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:99px;font:17px var(--kf);padding:2px 12px;min-height:34px;cursor:pointer}
+#chatf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--rule)}
+#chatin{flex:1;border:1px solid var(--rule);border-radius:99px;padding:8px 16px;font:20px var(--kf);background:var(--bg);color:var(--ink);min-height:46px}
+#chatf button{border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:19px var(--kf);padding:0 18px;min-height:46px;cursor:pointer}
+</style>
+<button id="chatbtn" type="button" aria-expanded="false" aria-controls="chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>پرسیار بکە</button>
+<section id="chat" hidden aria-label="یاریدەدەری فەرهەنگ">
+<div class="ch"><span>یاریدەدەری فەرهەنگ</span><button id="chatx" type="button" aria-label="داخستن">×</button></div>
+<div id="msgs" aria-live="polite"></div>
+<form id="chatf"><input id="chatin" autocomplete="off" placeholder="بۆ نموونە: مانای کونە ڕەش چییە؟" aria-label="پرسیارەکەت"><button type="submit">ناردن</button></form>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -166,6 +191,36 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(
 $('rnd').addEventListener('click',e=>{e.preventDefault();const pool=D.map((r,i)=>r.d?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)])});
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(renderList,80)});
 $('q').addEventListener('keydown',e=>{const open=!$('sugg').hidden;if(e.key==='ArrowDown'&&open){e.preventDefault();setAct(act+1)}else if(e.key==='ArrowUp'&&open){e.preventDefault();setAct(act-1)}else if(e.key==='Enter'){const b=$('sugg').querySelectorAll('button')[act];if(open&&b){e.preventDefault();pick(+b.dataset.i)}else if(shown.length)pick(shown[0])}else if(e.key==='Escape'){$('sugg').hidden=true}});
+
+const STOPK=['مانای','واتای','پێناسەی','پێناسە','مانا','واتا','چییە','چیە','چی','یە','دەڵێن','بە','کوردی','لە','چۆن','ئینگلیزی','وشەی','ی','دەگوترێت','بریتییە','بریتیە','بڵێ','پێم','تکایە'];
+const STOPE=['what','is','are','the','a','an','of','does','do','mean','means','meaning','define','definition','in','kurdish','sorani','word','please','tell','me','about','explain'];
+function clean(q){q=norm(q).replace(/[؟?!.،,:؛"'«»]/g,' ');const ku=isKu(q);
+  const w=q.split(/\s+/).filter(x=>x&&!(ku?STOPK:STOPE).includes(x));
+  return w.join(' ').trim()||q.trim()}
+function addMsg(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('msgs').appendChild(d);
+  try{window.renderMathInElement&&renderMathInElement(d,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:false})}catch(e){}
+  $('msgs').scrollTop=$('msgs').scrollHeight;return d}
+function answer(i,alts){const r=D[i];const paras=(r.d||'').split('\n').filter(p=>p.trim()&&!p.startsWith('[جەدوەل]')&&!p.includes(' | '));
+  let txt=paras.join(' ');const long=txt.length>520;if(long)txt=txt.slice(0,520).replace(/\s+\S*$/,'')+' …';
+  if(/\\\(/.test(txt)&&(txt.split('\\(').length!==txt.split('\\)').length))txt=txt.replace(/\\\([^]*$/,'…');
+  let h=`<div class="t">${esc(r.k||r.e)}</div><div class="x en">${esc(r.e)}</div>`;
+  if(r.o)h+=`<p>شێوەکانی تر: ${esc(r.o)}</p>`;
+  h+=txt?`<p>${esc(txt)}</p>`:`<p>ئەم وشەیە پێناسەی تایبەتی خۆی نییە${r.s?'؛ بڕوانە: <span class="en">'+esc(r.s)+'</span>':'.'}</p>`;
+  h+=`<div class="chips"><button class="more" data-open="${i}">پێناسەی تەواو</button>${alts.map(j=>`<button data-ask="${j}">${esc(D[j].k||D[j].e)}</button>`).join('')}</div>`;
+  h+=`<p class="x">سەرچاوە: وەرگێڕانی حوسێن ڕابی</p>`;addMsg('b',h)}
+function reply(q){const t=q.trim();if(!t)return;addMsg('u',esc(t));
+  if(/^(سڵاو|سلاو|hi|hello|hey|سڵاو\s*\S*)$/i.test(t)){addMsg('b','سڵاو! وشەیەکی فیزیا بە کوردی یان ئینگلیزی بنووسە، یان بپرسە: «مانای وزە چییە؟»');return}
+  const c=clean(t);let res=search(c).filter(i=>D[i].d||D[i].k);
+  if(!res.length&&c.length>3)res=search(c.slice(0,Math.max(3,c.length-2))).filter(i=>D[i].d);
+  if(!res.length){addMsg('b',`ببورە، «${esc(c)}»م لە فەرهەنگەکەدا نەدۆزییەوە. بە شێوەیەکی تر بینووسە، یان بە ئینگلیزی تاقی بکەرەوە.`);return}
+  answer(res[0],res.slice(1,5))}
+const openChat=o=>{$('chat').hidden=!o;$('chatbtn').setAttribute('aria-expanded',o);if(o){if(!$('msgs').children.length)addMsg('b','سڵاو! من یاریدەدەری فەرهەنگم. هەر وشەیەکی فیزیا بنووسە بە کوردی یان ئینگلیزی، مانا و پێناسەکەیت پێدەڵێم.');setTimeout(()=>$('chatin').focus(),50)}};
+$('chatbtn').addEventListener('click',()=>openChat($('chat').hidden));
+$('chatx').addEventListener('click',()=>openChat(false));
+$('chatf').addEventListener('submit',e=>{e.preventDefault();reply($('chatin').value);$('chatin').value=''});
+$('msgs').addEventListener('click',e=>{const a=e.target.closest('[data-ask]'),o=e.target.closest('[data-open]');
+  if(a){const i=+a.dataset.ask;addMsg('u',esc(D[i].k||D[i].e));answer(i,[])}
+  if(o){show(+o.dataset.open);if(innerWidth<=780)openChat(false);$('view').scrollIntoView({block:'start',behavior:'smooth'})}});
 (async()=>{
   try{
     const res=await fetch('dic.json'),rd=res.body.getReader();let got=0,ch=[];
