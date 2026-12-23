@@ -335,10 +335,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.lk');if(!a)ret
 let KR=[],KA=[],XL=false;
 const lemE=s=>norm(s).replace(/\s*\(.*?\)/g,'').replace(/\s+symbol.*$/,'').replace(/[^a-z0-9\- ]/g,' ').replace(/\s+/g,' ').trim().split(' ').map(t=>t.length>4&&t.endsWith('ies')?t.slice(0,-3)+'y':t.length>3&&t.endsWith('s')&&!/(ss|us|is)$/.test(t)?t.slice(0,-1):t).join(' ');
 Promise.all([fetch('krg.json').then(r=>r.json()),fetch('kak.json').then(r=>r.json())]).then(([a,b])=>{
-  KR=a.map(([e,k,o,g])=>({e,k,o,g,le:lemE(e),nk:norm(k),no:norm(k+' '+o)}));
+  KR=a.map(([e,k,o,g,h])=>({e,k,o,g,h,le:lemE(e),nk:norm(k),no:norm(k+' '+o)}));
   KA=b.map(([e,k,o,h,u])=>({e,k,o,h,u,le:lemE(e),nk:norm(k),no:norm(k+' '+o)}));XL=true;
   if(cur>=0)cmpBox();if(location.hash.startsWith('#all='))showAll(decodeURIComponent(location.hash.slice(5)))}).catch(()=>{});
-const HOW={b:'نووسەر خۆی ئینگلیزییەکەی نووسیوە',s:'بەراورد لەگەڵ سەرچاوە ئینگلیزییەکە',i:'زاراوەی ستانداردی ئینگلیزی'};
+const HOW={d:'وەک خۆی هاتووە',p:'لە دەستەواژەیەکی درێژترەوە وەرگیراوە',b:'لە وشەکانی خۆیان دروستکراوە'};
 function cmpBox(){
   const box=$('cmpbox');if(!box||cur<0)return;
   if(!XL){box.innerHTML='';return}
@@ -346,7 +346,7 @@ function cmpBox(){
   const row=(b,cls,t,o,extra)=>`<div class="row"><span class="badge ${cls}">${b}</span><span class="t">${esc(t)}</span>${o?`<span class="o">${esc(o)}</span>`:''}${extra||''}</div>`;
   let h=`<h4>بەراورد لەگەڵ فەرهەنگەکانی تر</h4>`;
   h+=row('سیپارەی فیزیا','s',D[cur].k||'—',D[cur].o||'');
-  h+=kr.length?kr.map(x=>row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r',x.k,x.o?('شێوەکانی تر: '+x.o):'',x.g?`<span class="o">پۆلی ${esc(x.g.replace(/ /g,'، '))}</span>`:'')).join(''):row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r','—','لەم کتێبانەدا نییە');
+  h+=kr.length?kr.map(x=>row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r',x.k,x.o?('شێوەکانی تر: '+x.o):'',(x.g?`<span class="o">پۆلی ${esc(x.g.replace(/ /g,'، '))}</span>`:'')+(x.h==='b'?`<span class="o">${HOW.b}</span>`:''))).join(''):row('فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی','r','—','لەم کتێبانەدا نییە');
   h+=ka.length?ka.map(x=>row('فەرهەنگی کاکێشان','k',x.k,x.o?('شێوەکانی تر: '+x.o):'',x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">بابەتەکە</a>`:'')).join(''):row('فەرهەنگی کاکێشان','k','—','لە بابەتەکانی کاکێشاندا نییە');
   box.innerHTML=h;
 }
