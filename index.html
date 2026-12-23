@@ -163,7 +163,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&shown.length)show(show
     D=JSON.parse(txt).map(([e,k,o,y,s,v,d])=>{const ne=norm(e);return{e,k,o,y,s,v,d,ne,fe:fold(ne),nk:norm(k),no:norm(k+' '+o),ns:fold(norm(e+' '+y))}});
     D.sort((a,b)=>a.fe.localeCompare(b.fe));
     renderList();renderHist();
-    const i=D.findIndex(r=>r.ne==='escape velocity');if(i>=0)show(i,true);
+    {const pool=D.map((r,i)=>r.d&&r.k?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)],true)}
   }catch(err){$('list').innerHTML='<div class="more">قاموسەکە بار نەبوو.</div>'}
 })();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
