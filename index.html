@@ -51,7 +51,7 @@ button,input{font:inherit;color:inherit}
 #sugg mark{background:none;color:var(--ink);font-weight:700}
 </style>
 <header class="hd5"><div class="wrap">
-<h1>سیپارەی فیزیا <span>(فەرهەنگی فیزیا)</span></h1>
+<h1><a id="home" href="./" title="سەرەتا">سیپارەی فیزیا <span>(فەرهەنگی فیزیا)</span></a></h1>
 <label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><div id="sugg" role="listbox" hidden></div></label>
 <button id="rnd" class="bbtn" type="button">وشەی هەڕەمەکی</button><button id="ixen" class="bbtn" type="button">پێڕستی ئینگلیزی</button><button id="ixku" class="bbtn" type="button">پێڕستی کوردی</button><button id="entog" class="bbtn" type="button" aria-pressed="false">ئینگلیزی: شاراوە</button><button id="theme" class="bbtn" type="button" aria-label="ڕووناک یان تاریک"></button><span id="count">باردەکرێت…</span>
 </div></header>
@@ -212,13 +212,24 @@ function txtPart(t){ // t raw, no math
 }
 function lat(t){return t.split(/([A-Za-z][A-Za-z0-9.'’\-–]*(?:\s+[A-Za-z0-9][A-Za-z0-9.'’\-–]*)*)/).map((x,i)=>i%2?`<span class="lat">${esc(x)}</span>`:esc(x)).join('')}
 function para(p){return p.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map((x,i)=>i%2?esc(x):txtPart(x)).join('')}
+
+function senses(p){
+  const spans=[];p.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g,(m,o)=>{spans.push([o,o+m.length]);return m});
+  const inMath=o=>spans.some(([a,b])=>o>=a&&o<b);
+  const re=/(^|[\s(،؛:])(\d{1,2})\.\s/g;let m,want=1;const cuts=[];
+  while((m=re.exec(p))){const at=m.index+m[1].length;if(inMath(at))continue;if(+m[2]===want){cuts.push(at);want++}}
+  if(cuts.length<2)return `<p>${para(p)}</p>`;
+  const intro=p.slice(0,cuts[0]).trim();let h=intro?`<p>${para(intro)}</p>`:'';h+='<ol class="sn">';
+  cuts.forEach((c,j)=>{const end=j+1<cuts.length?cuts[j+1]:p.length;const item=p.slice(c,end).replace(/^\d{1,2}\.\s*/,'').trim();h+=`<li>${para(item)}</li>`});
+  return h+'</ol>';
+}
 function defHtml(t){
   let h='',inT=false,buf=[];
   const flush=()=>{if(inT){h+=`<div class="tbl" dir="auto">${lat(buf.join('\n'))}</div>`;inT=false}};
   for(const p of (t||'').split('\n')){
     if(p.startsWith('[جەدوەل]')){flush();inT=true;buf=[];continue}
     if(inT&&p.includes(' | ')){buf.push(p);continue}
-    flush();if(p.trim())h+=`<p>${para(p)}</p>`;
+    flush();if(p.trim())h+=senses(p);
   }
   flush();return h;
 }
@@ -368,6 +379,12 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$
 <style>
 .def a.lk{color:var(--blue);text-decoration:none;border-bottom:1px dotted currentColor;cursor:pointer}
 .def a.lk:hover{border-bottom-style:solid}
+</style>
+<style>
+#home{color:inherit;text-decoration:none}#home:hover{opacity:.85}
+.def ol.sn{margin:0 0 .7em;padding-inline-start:1.7em}
+.def ol.sn li{margin:0 0 .45em;text-align:justify;padding-inline-start:.2em}
+.def ol.sn li::marker{color:var(--blue);font:600 .75em "Schibsted Grotesk",system-ui,sans-serif}
 </style>
 </body>
 </html>
