@@ -74,11 +74,12 @@ pre{white-space:pre-wrap;font:inherit;margin:4px 0}
 <section id="login">
   <h2>چوونەژوورەوە</h2>
   <p>ئەم پەڕەیە بۆ بەڕێوەبەرانی سیپارەیە. گۆڕانکارییەکان ڕاستەوخۆ لە GitHub پاشەکەوت دەبن، بۆیە پێویستت بە تۆکێنی GitHubی خۆتە.</p>
+  <p><a class="pri" style="display:inline-block;background:var(--ink);color:var(--bg);padding:6px 18px;border-radius:8px;text-decoration:none" href="https://github.com/settings/personal-access-tokens/new?name=Sipara+admin&amp;description=Edit+the+Sipara+dictionary+from+admin.html&amp;target_name=sipara-physics&amp;expires_in=366&amp;contents=write&amp;issues=write" target="_blank" rel="noopener">دروستکردنی تۆکێن لە GitHub</a></p>
   <ol>
-    <li>بچۆ بۆ <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub ← Settings ← Fine-grained tokens</a>.</li>
-    <li>لە <b>Repository access</b>دا تەنیا <span class="en">sipara-physics/sipara-physics.github.io</span> هەڵبژێرە.</li>
-    <li>لە <b>Permissions</b>دا <span class="en">Contents: Read and write</span> و <span class="en">Issues: Read and write</span> بدە.</li>
-    <li>تۆکێنەکە لێرە دابنێ.</li>
+    <li>ئەم دوگمەیەی سەرەوە دابگرە. ناو، ماوە و مافەکان (<span class="en">Contents</span> و <span class="en">Issues</span>) خۆیان پڕ کراونەتەوە.</li>
+    <li>لە <b>Repository access</b>دا <span class="en">Only select repositories</span> هەڵبژێرە و <span class="en">sipara-physics.github.io</span> دیاری بکە.</li>
+    <li>لە خوارەوە <span class="en">Generate token</span> دابگرە و تۆکێنەکە کۆپی بکە.</li>
+    <li>تۆکێنەکە لێرە دابنێ و «لەسەر ئەم ئامێرە بمێنێتەوە» هەڵبژێرە.</li>
   </ol>
   <label for="tok">تۆکێنی GitHub</label>
   <input id="tok" type="password" class="en" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
