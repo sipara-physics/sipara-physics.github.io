@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سیپارەی فیزیا</title>
+<meta name="claude:search" content="Sipara (سیپارەی فیزیا), an English to Kurdish Sorani physics dictionary with about 4,700 terms and Kurdish definitions. Search in English or Kurdish, browse by letter, or open a random word to read its Kurdish term, alternatives and full definition. White paper with navy ink and thin ruled lines, like a printed scholarly dictionary.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#042C53">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سیپارە">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08131f);--ink:light-dark(#042C53,#E6F1FB);--text:light-dark(#2C2C2C,#d9e3ee);--blue:light-dark(#185FA5,#85B7EB);--soft:light-dark(#E6F1FB,#10263c);--rule:light-dark(#B5D4F4,#1d3a57);--mute:light-dark(#5E6B78,#93a6ba)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:19px/2 "Amiri",serif;overflow-x:clip}
+.en{font-family:"Schibsted Grotesk",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inset-top)) 16px 18px}
+.wrap{max-width:1240px;margin:auto}
+.hrow{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.brand h1{margin:0;font:700 clamp(38px,6vw,52px)/1.1 "Amiri",serif;color:var(--ink)}
+.brand .sub2{font-size:17px;color:var(--blue);display:block}
+.search{flex:1 1 380px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--blue);padding:4px 2px}
+.search svg{flex:none;color:var(--blue)}
+#q{flex:1;border:0;background:none;font:19px "Amiri",serif;color:var(--ink);padding:8px 0;min-height:46px;outline:none}
+#q::placeholder{color:var(--mute)}
+#rnd{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;font:15px "Amiri",serif;color:var(--blue);padding:4px 12px;min-height:40px;cursor:pointer}
+.sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
+.hist button{border:0;background:none;color:var(--blue);font-size:14px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<header><div class="wrap">
+<div class="hrow">
+<div class="brand"><h1>سیپارەی فیزیا</h1><span class="sub2">فەرهەنگی فیزیا · <span class="en">Sipara physics dictionary</span></span></div>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label>
+</div>
+<div class="sub"><span id="count">باردەکرێت…</span><span class="hist" id="hist"></span></div>
+</div></header>
+
+<style>
+.az{border-bottom:1px solid var(--rule)}
+.az .wrap{display:flex;gap:2px;overflow-x:auto;direction:ltr;padding:4px 16px}
+.az button{flex:none;border:0;background:none;width:34px;min-height:40px;border-radius:4px;cursor:pointer;font:600 15px "Schibsted Grotesk",sans-serif;color:var(--blue)}
+.az button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<nav class="az" aria-label="پیتەکان"><div class="wrap" id="az"></div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:26px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:34px;align-items:start}
+article{min-height:60vh}
+.ehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.kt{margin:0;font:700 clamp(36px,5vw,50px)/1.25 "Amiri",serif;color:var(--ink)}
+.et{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--blue)}
+.meta{font-size:15px;color:var(--mute);margin:10px 0 16px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.meta b{color:var(--text);font-weight:700}
+.see{border:0;background:none;padding:0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.def p{margin:0 0 .7em;text-align:justify}
+.tbl{white-space:pre-wrap;font-size:15px;line-height:1.7;border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;margin:0 0 .8em}
+.credit{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:18px;padding-top:8px}
+.empty{color:var(--mute)}
+#list{border-inline-start:1px solid var(--rule);max-height:calc(100dvh - 60px);overflow:auto;position:sticky;top:12px}
+#list button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:6px 16px;cursor:pointer;text-align:start;min-height:42px;align-items:center;color:var(--text)}
+#list button:hover{background:var(--soft)}
+#list button[aria-current]{background:var(--soft);color:var(--ink);font-weight:700}
+#list .k{font-size:17px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .e{font-size:14px;flex:none;max-width:55%;color:var(--blue);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more{color:var(--mute);font-size:14px;padding:10px 16px}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);gap:20px}#list{position:static;max-height:none;border:0;border-top:1px solid var(--rule)}article{min-height:0}}
+</style>
+<main>
+<article id="view"><p class="empty">وشەیەک بنووسە یان لە لیستەکە هەڵیبژێرە.</p></article>
+<nav id="list" aria-label="ئەنجامەکان"><div class="more">باردەکرێت…</div></nav>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFKC').replace(/\u064a/g,'ی').replace(/\u0643/g,'ک').replace(/[\u200c\u200f\u200e\u064b-\u065f]/g,'').replace(/\s+/g,' ').trim();
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const isKu=s=>/[\u0600-\u06ff]/.test(s);
+let D=[],cur=-1,shown=[],letter='';
+let H=[];try{H=JSON.parse(localStorage.getItem('farhang-hist')||'[]')}catch(e){}
+function search(q){
+  q=norm(q);
+  if(!q) return D.map((_,i)=>i).filter(i=>!letter||D[i].fe.startsWith(letter));
+  const ku=isKu(q),fq=fold(q),a=[],b=[],c=[],d=[];
+  D.forEach((r,i)=>{const f=ku?r.nk:r.fe,t=ku?q:fq;
+    if(f===t)a.push(i);else if(f.startsWith(t))b.push(i);else if(f.includes(t))c.push(i);
+    else if(ku?r.no.includes(q):r.ns.includes(fq))d.push(i)});
+  b.sort((x,y)=>D[x].ne.length-D[y].ne.length);
+  return a.concat(b,c,d);
+}
+function renderList(){
+  const q=$('q').value;shown=search(q);const n=shown.length,lim=shown.slice(0,300);
+  $('count').textContent=q.trim()?n+' ئەنجام':letter?n+' وشە بە '+letter.toUpperCase():D.length+' وشە';
+  $('list').innerHTML=lim.length?lim.map(i=>`<button data-i="${i}"${i===cur?' aria-current="true"':''}><span class="k">${esc(D[i].k||'…')}</span><span class="e en">${esc(D[i].e)}</span></button>`).join('')+(n>300?`<div class="more">${n-300} ئەنجامی تر، گەڕانەکە وردتر بکە.</div>`:''):'<div class="more">هیچ ئەنجامێک نییە.</div>';
+}
+function defHtml(t){
+  let h='',inT=false,buf=[];
+  const flush=()=>{if(inT){h+=`<div class="tbl" dir="auto">${esc(buf.join('\n'))}</div>`;inT=false}};
+  for(const p of (t||'').split('\n')){
+    if(p.startsWith('[جەدوەل]')){flush();inT=true;buf=[];continue}
+    if(inT&&p.includes(' | ')){buf.push(p);continue}
+    flush();if(p.trim())h+=`<p>${esc(p)}</p>`;
+  }
+  flush();return h;
+}
+function show(i,keep){
+  cur=i;const r=D[i];
+  const vol=r.v===1?'بەرگی 1 · A–P':r.v===2?'بەرگی 2 · Q–Z':'لە ناو پێناسەکانەوە';
+  $('view').innerHTML=`<div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div>
+  <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
+  <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
+  <p class="credit">پێناسە: حوسێن ڕابی، وەرگێڕانی کوردیی قاموسی فیزیای ئۆکسفۆرد.</p>`;
+  document.querySelectorAll('#list button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
+  document.querySelector(`#list button[data-i="${i}"]`)?.setAttribute('aria-current','true');
+  if(!keep){H=[r.e,...H.filter(x=>x!==r.e)].slice(0,6);try{localStorage.setItem('farhang-hist',JSON.stringify(H))}catch(e){}renderHist()}
+  if(innerWidth<=780)$('view').scrollIntoView({block:'start'});
+}
+function renderHist(){$('hist').innerHTML=H.length?'دوایین: '+H.map(e=>`<button class="en" data-see="${esc(e)}">${esc(e)}</button>`).join(' '):''}
+function go(term){const t=fold(norm(term));let i=D.findIndex(r=>r.fe===t);if(i<0)i=D.findIndex(r=>r.fe.startsWith(t));if(i<0){$('q').value=term;renderList();return}$('q').value=D[i].e;letter='';markAZ();renderList();show(i)}
+function markAZ(){document.querySelectorAll('#az button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===letter))}
+$('az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button data-l="${c.toLowerCase()}" aria-pressed="false">${c}</button>`).join('');
+$('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=letter===b.dataset.l?'':b.dataset.l;$('q').value='';markAZ();renderList()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b)go(b.dataset.see)});
+$('rnd').addEventListener('click',e=>{e.preventDefault();const pool=D.map((r,i)=>r.d?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)])});
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{letter='';markAZ();renderList();if(shown.length&&$('q').value.trim())show(shown[0],true)},120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&shown.length)show(shown[0])});
+(async()=>{
+  try{
+    const res=await fetch('dic.json'),rd=res.body.getReader();let got=0,ch=[];
+    for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('count').textContent=(got/1e6).toFixed(1)+' MB';}
+    const txt=new TextDecoder().decode(await new Blob(ch).arrayBuffer());
+    D=JSON.parse(txt).map(([e,k,o,y,s,v,d])=>{const ne=norm(e);return{e,k,o,y,s,v,d,ne,fe:fold(ne),nk:norm(k),no:norm(k+' '+o),ns:fold(norm(e+' '+y))}});
+    D.sort((a,b)=>a.fe.localeCompare(b.fe));
+    renderList();renderHist();
+    const i=D.findIndex(r=>r.ne==='black hole');if(i>=0)show(i,true);
+  }catch(err){$('list').innerHTML='<div class="more">قاموسەکە بار نەبوو.</div>'}
+})();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
