@@ -118,6 +118,27 @@ body.home .mini{visibility:hidden}
 .blist button:hover{color:var(--blue)}
 .blist .en{color:var(--mute);font-size:13px;margin-inline-start:6px}
 #loading{position:fixed;bottom:16px;inset-inline-end:16px;color:var(--mute);font-size:13px}
+
+.pill .hint b,.pill .hint small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .src .sh{display:none}
+@media(max-width:600px){
+ body{font-size:16px}
+ .sbox{gap:8px}
+ .seg{display:none}
+ .pill{height:52px;padding:0 6px;gap:6px}
+ .pill input{font-size:17px}
+ .pill .hint b{font-size:16px}
+ .pill .hint small{font-size:12px}
+ .ib{width:42px;height:42px}
+ .tag{font-size:14px;text-align:center;line-height:1.7;margin-bottom:24px}
+ .card{padding:10px 14px}
+ .card .k{font-size:18px}
+ .card .src .lg{display:none}.card .src .sh{display:inline}
+ .card .s{font-size:14px}
+ .chip{font-size:13.5px;padding:0 12px;min-height:34px}
+ .ent h1{font-size:30px}
+ .def{font-size:16.5px;line-height:2}
+}
 </style>
 </head>
 <body class="home">
@@ -163,8 +184,9 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFKC').replace(/\u064a/g,'�
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const isKu=s=>/[\u0600-\u06ff]/.test(s);
 const SRC={s:'سیپارەی فیزیا',r:'فەرهەنگی کتێبەکانی فیزیای پۆلی 10-12ی ئامادەیی',k:'فەرهەنگی کاکێشان'};
+const SHORT={s:'سیپارە',r:'پۆلی \u206610-12\u2069',k:'کاکێشان'};
 const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 7 7 17M8 7h9v9"/></svg>';
-let A=[],S=[],ready=false,mode=localStorage.getItem('sv-mode')||'adv',cur=null;
+let A=[],S=[],ready=false,mode=matchMedia('(max-width:600px)').matches?'ins':(localStorage.getItem('sv-mode')||'adv'),cur=null;
 let F={t:'all',src:'all'};
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem('sv-fav')||'[]')}catch(e){}
 const EX=['تاودان','کونی ڕەش','momentum','لێشاوی موگناتیسی','entropy','شەپۆل','galaxy','تەزووی کارەبایی'];
@@ -245,14 +267,14 @@ function results(q,n){view(false);setQ(q);chips(q);document.title=q+' · سیپ�
   const r=find(q,F);
   const lab={all:'هەموو ئەنجامەکان',ex:'گەڕانی ورد',st:'دەستپێکی وشە',in:'لە ناو وشەدا',df:'لە ناو پێناسەکاندا'}[F.t];
   $('page').innerHTML=`<div class="hl">${lab}<span class="ln"></span><small>${r.length.toLocaleString('en')} وشە</small></div>`+
-   (r.length?r.slice(0,n).map(x=>`<button class="card" data-id="${x.id}"><div class="t"><span class="k">${esc(x.k||x.e)}</span><span class="src">${SRC[x.src]}</span><span class="e en">${esc(x.e)}</span></div><div class="s">${esc(snip(x))}</div></button>`).join('')+(r.length>n?`<button class="more" data-n="${n+40}">زیاتر · ${(r.length-n).toLocaleString('en')} وشەی تر</button>`:'')
+   (r.length?r.slice(0,n).map(x=>`<button class="card" data-id="${x.id}"><div class="t"><span class="k">${esc(x.k||x.e)}</span><span class="src"><span class="lg">${SRC[x.src]}</span><span class="sh">${SHORT[x.src]}</span></span><span class="e en">${esc(x.e)}</span></div><div class="s">${esc(snip(x))}</div></button>`).join('')+(r.length>n?`<button class="more" data-n="${n+40}">زیاتر · ${(r.length-n).toLocaleString('en')} وشەی تر</button>`:'')
    :`<div class="none">هیچ ئەنجامێک بۆ «${esc(q)}» نییە.${F.t!=='all'||F.src!=='all'?' فلتەرەکان بگۆڕە.':''}</div>`)}
 $('page').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c){go(c.dataset.id);return}
   const m=e.target.closest('.more');if(m){const p=new URLSearchParams(location.hash.slice(1));p.set('n',m.dataset.n);history.replaceState(null,'','#'+p);results(p.get('q'),+m.dataset.n)}
   const t=e.target.closest('.def .tw');if(t)t.classList.toggle('open');
   const lk=e.target.closest('a.lk');if(lk){e.preventDefault();const f=fold(norm(lk.dataset.go));const x=S.find(s=>s.ne===f);if(x)go(x.id)}
   const l=e.target.closest('[data-l]');if(l)location.hash='#browse&l='+encodeURIComponent(l.dataset.l)});
-function chips(q){const T=[['all','هەموو'],['ex','ورد'],['st','دەستپێک'],['in','تێدا'],['df','پێناسە']],R=[['all','هەموو فەرهەنگەکان'],['s','سیپارە'],['r','پۆلی 10-12'],['k','کاکێشان']];
+function chips(q){const T=[['all','هەموو'],['ex','ورد'],['st','دەستپێک'],['in','تێدا'],['df','پێناسە']],R=[['all','هەموو فەرهەنگەکان'],['s','سیپارە'],['r','پۆلی \u206610-12\u2069'],['k','کاکێشان']];
   $('chips').innerHTML=T.map(([v,l])=>`<button class="chip" data-t="${v}" aria-pressed="${F.t===v}">${l}</button>`).join('')+'<span class="sep"></span>'+R.map(([v,l])=>`<button class="chip" data-s="${v}" aria-pressed="${F.src===v}">${l}</button>`).join('');
   $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.t)F.t=b.dataset.t;if(b.dataset.s)F.src=b.dataset.s;location.hash='#q='+encodeURIComponent(q)+'&t='+F.t+'&s='+F.src}}
 
@@ -334,7 +356,7 @@ function browse(l){view(false);setQ('');$('chips').innerHTML='';document.title='
    ${FAV.length?'<p><a href="#fav" style="color:var(--blue)">وشە نیشانکراوەکانم ('+FAV.length+')</a></p>':''}
    <div class="blist">${list.map(x=>`<button data-id="${x.id}">${ku?esc(x.k):`<span class="en" style="color:var(--text);font-size:15px">${esc(x.e)}</span>`}<span class="en">${ku?esc(x.e):''}</span>${ku?'':` <span style="color:var(--mute);font-size:14px">${esc(x.k)}</span>`}</button>`).join('')}</div>`}
 function favs(){view(false);setQ('');$('chips').innerHTML='';const L=FAV.map(byId).filter(Boolean);
-  $('page').innerHTML=`<div class="hl">وشە نیشانکراوەکانم<span class="ln"></span><small>${L.length} وشە</small></div>`+(L.length?L.map(x=>`<button class="card" data-id="${x.id}"><div class="t"><span class="k">${esc(x.k||x.e)}</span><span class="src">${SRC[x.src]}</span><span class="e en">${esc(x.e)}</span></div><div class="s">${esc(snip(x))}</div></button>`).join(''):'<div class="none">هێشتا هیچ وشەیەکت نیشان نەکردووە. لە پەڕەی هەر وشەیەکدا نیشانەی سەرەوە دابگرە.</div>')}
+  $('page').innerHTML=`<div class="hl">وشە نیشانکراوەکانم<span class="ln"></span><small>${L.length} وشە</small></div>`+(L.length?L.map(x=>`<button class="card" data-id="${x.id}"><div class="t"><span class="k">${esc(x.k||x.e)}</span><span class="src"><span class="lg">${SRC[x.src]}</span><span class="sh">${SHORT[x.src]}</span></span><span class="e en">${esc(x.e)}</span></div><div class="s">${esc(snip(x))}</div></button>`).join(''):'<div class="none">هێشتا هیچ وشەیەکت نیشان نەکردووە. لە پەڕەی هەر وشەیەکدا نیشانەی سەرەوە دابگرە.</div>')}
 
 /* ---------- theme & about ---------- */
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sv-theme',t)}catch(e){}};
