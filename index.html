@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سیپارەی فیزیا</title>
 <meta name="claude:search" content="Sipara (سیپارەی فیزیا), an English to Kurdish Sorani physics dictionary with about 4,700 terms and Kurdish definitions. Search in English or Kurdish, browse by letter, or open a random word to read its Kurdish term, alternatives and full definition. White paper with navy ink and thin ruled lines, like a printed scholarly dictionary.">
-<script>try{const t=localStorage.getItem("sipara-theme");if(t)document.documentElement.dataset.theme=t;const f=JSON.parse(localStorage.getItem("sipara-font2")||"null");if(f){document.documentElement.style.setProperty("--kf",'"'+f.n+'",serif');if(f.z)document.documentElement.style.setProperty("--ks",f.z+"px");if(f.u){const l=document.createElement("link");l.rel="stylesheet";l.href=f.u;document.head.appendChild(l)}}}catch(e){}</script>
+<script>try{const t=localStorage.getItem("sipara-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#042C53">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,9 +51,9 @@ header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inse
 <header><div class="wrap">
 <div class="hrow">
 <div class="brand"><h1>سیپارەی فیزیا <span class="paren">(فەرهەنگی فیزیا)</span></h1><p class="cr"><b>وەرگێڕانی حوسێن ڕابی</b></p><p class="cr2">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></p></div>
-<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label><button id="theme" type="button" aria-label="ڕووناک یان تاریک"></button><label class="fontpick"><span>فۆنت</span><select id="font" aria-label="فۆنت"></select></label>
+<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label><button id="theme" type="button" aria-label="ڕووناک یان تاریک"></button>
 </div>
-<div class="sub"><span id="count">باردەکرێت…</span><span class="hist" id="hist"></span></div>
+<div class="sub"><span id="count">باردەکرێت…</span></div>
 </div></header>
 
 <style>
@@ -141,19 +141,13 @@ function show(i,keep){
   if(!keep){H=[r.e,...H.filter(x=>x!==r.e)].slice(0,6);try{localStorage.setItem('farhang-hist',JSON.stringify(H))}catch(e){}renderHist()}
   if(innerWidth<=780)$('view').scrollIntoView({block:'start'});
 }
-function renderHist(){$('hist').innerHTML=H.length?'دوایین: '+H.map(e=>`<button class="en" data-see="${esc(e)}">${esc(e)}</button>`).join(' '):''}
+function renderHist(){}
 function go(term){const t=fold(norm(term));let i=D.findIndex(r=>r.fe===t);if(i<0)i=D.findIndex(r=>r.fe.startsWith(t));if(i<0){$('q').value=term;renderList();return}$('q').value=D[i].e;letter='';markAZ();renderList();show(i)}
 function markAZ(){document.querySelectorAll('#az button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===letter))}
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setTL=()=>{$('theme').textContent=dark()?'☀ ڕووناک':'☾ تاریک';$('theme').setAttribute('aria-pressed',dark())};
 $('theme').addEventListener('click',()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sipara-theme',t)}catch(e){}setTL()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',setTL);setTL();
-const FONTS=[["Lateef","لەتیف","",26],["Amiri","ئەمیری (کلاسیک)","Amiri:wght@400;700",22],["Noto Naskh Arabic","نەسخ","Noto+Naskh+Arabic:wght@400;700",20],["Scheherazade New","شەهرەزاد","Scheherazade+New:wght@400;700",23],["Vazirmatn","وەزیر (مۆدێرن)","Vazirmatn:wght@400;700",19],["Noto Sans Arabic","سانس","Noto+Sans+Arabic:wght@400;700",19],["Noto Kufi Arabic","کوفی","Noto+Kufi+Arabic:wght@400;700",18]];
-const fsel=$('font');fsel.innerHTML=FONTS.map(([n,l])=>`<option value="${n}" style="font-family:'${n}'">${l}</option>`).join('');
-try{const f=JSON.parse(localStorage.getItem('sipara-font2')||'null');if(f)fsel.value=f.n}catch(e){}
-fsel.addEventListener('change',()=>{const f=FONTS.find(x=>x[0]===fsel.value);const u=f[2]?'https://fonts.googleapis.com/css2?family='+f[2]+'&display=swap':'';
- if(u&&!document.querySelector(`link[href="${u}"]`)){const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
- document.documentElement.style.setProperty('--kf',`"${f[0]}",serif`);document.documentElement.style.setProperty('--ks',f[3]+'px');try{localStorage.setItem('sipara-font2',JSON.stringify({n:f[0],u,z:f[3]}))}catch(e){}});
 $('az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button data-l="${c.toLowerCase()}" aria-pressed="false">${c}</button>`).join('');
 $('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=letter===b.dataset.l?'':b.dataset.l;$('q').value='';markAZ();renderList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
