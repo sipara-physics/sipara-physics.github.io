@@ -30,31 +30,29 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inset-top)) 16px 18px}
+.bar{position:sticky;top:0;z-index:5;background:light-dark(#042C53,#0b1f33);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
 .wrap{max-width:1240px;margin:auto}
-.hrow{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
-.brand h1{margin:0;font:700 clamp(38px,6vw,52px)/1.1 var(--kf);color:var(--ink)}
-.brand .paren{font-size:.55em;font-weight:400;color:var(--blue)}
-.brand .cr{margin:2px 0 0;font-size:20px;color:var(--ink);line-height:1.5}
-.brand .cr2{margin:0;font-size:15px;color:var(--blue);line-height:1.6}
-.search{flex:1 1 380px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--blue);padding:4px 2px}
-.search svg{flex:none;color:var(--blue)}
-#q{flex:1;border:0;background:none;font:19px var(--kf);color:var(--ink);padding:8px 0;min-height:46px;outline:none}
-#q::placeholder{color:var(--mute)}
-#theme{flex:none;border:1px solid var(--rule);background:none;border-radius:99px;font:15px var(--kf);color:var(--blue);padding:4px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
-.fontpick{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--blue)}
-#font{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:99px;font:15px var(--kf);padding:4px 10px;min-height:40px;cursor:pointer}
-#rnd{flex:none;border:1px solid var(--rule);background:none;border-radius:6px;font:15px var(--kf);color:var(--blue);padding:4px 12px;min-height:40px;cursor:pointer}
-.sub{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute);align-items:center}
-.hist button{border:0;background:none;color:var(--blue);font-size:14px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bar .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.bar h1{margin:0;font:700 clamp(30px,4.5vw,42px)/1.1 var(--kf);color:#fff;white-space:nowrap}
+.search{flex:1 1 360px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:2px 14px}
+.search svg{flex:none;color:#185FA5}
+#q{flex:1;border:0;background:none;font:24px var(--kf);color:#042C53;padding:8px 0;min-height:50px;outline:none}
+#q::placeholder{color:#5E6B78}
+.bbtn{flex:none;border:1px solid #378ADD;background:none;border-radius:99px;font:17px var(--kf);color:#B5D4F4;padding:4px 14px;min-height:42px;cursor:pointer;white-space:nowrap}
+.bbtn:hover{background:#185FA5;color:#fff}
+.credit-top{border-bottom:1px solid var(--rule);padding:10px 16px}
+.credit-top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.credit-top .p{font-size:22px;color:var(--blue)}
+.credit-top .tr{font-size:22px;color:var(--ink);font-weight:700}
+.credit-top .ox{font-size:17px;color:var(--blue)}
+.credit-top #count{margin-inline-start:auto;font-size:15px;color:var(--mute)}
 </style>
-<header><div class="wrap">
-<div class="hrow">
-<div class="brand"><h1>سیپارەی فیزیا <span class="paren">(فەرهەنگی فیزیا)</span></h1><p class="cr"><b>وەرگێڕانی حوسێن ڕابی</b></p><p class="cr2">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></p></div>
-<label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label><button id="theme" type="button" aria-label="ڕووناک یان تاریک"></button>
-</div>
-<div class="sub"><span id="count">باردەکرێت…</span></div>
+<header class="bar"><div class="wrap">
+<h1>سیپارەی فیزیا</h1>
+<label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"></label>
+<button id="rnd" class="bbtn" type="button">وشەی هەڕەمەکی</button><button id="theme" class="bbtn" type="button" aria-label="ڕووناک یان تاریک"></button>
 </div></header>
+<div class="credit-top"><div class="wrap"><span class="p">(فەرهەنگی فیزیا)</span><span class="tr">وەرگێڕانی حوسێن ڕابی</span><span class="ox">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></span><span id="count">باردەکرێت…</span></div></div>
 
 <style>
 .az{border-bottom:1px solid var(--rule)}
@@ -62,7 +60,7 @@ header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inse
 .az button{flex:none;border:0;background:none;width:34px;min-height:40px;border-radius:4px;cursor:pointer;font:600 15px "Schibsted Grotesk",sans-serif;color:var(--blue)}
 .az button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
-<nav class="az" aria-label="پیتەکان"><div class="wrap" id="az"></div></nav>
+
 
 <style>
 main{max-width:1240px;margin:auto;padding:26px 16px 50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:34px;align-items:start}
@@ -78,7 +76,7 @@ article{min-height:60vh}
 .tbl{white-space:pre-wrap;font-size:15px;line-height:1.7;border:1px solid var(--rule);padding:10px 12px;overflow-x:auto;margin:0 0 .8em}
 .credit{font-size:14px;color:var(--mute);border-top:1px solid var(--rule);margin-top:18px;padding-top:8px}
 .empty{color:var(--mute)}
-#list{border-inline-start:1px solid var(--rule);max-height:calc(100dvh - 60px);overflow:auto;position:sticky;top:12px}
+#list{border-inline-start:1px solid var(--rule);max-height:calc(100dvh - 110px);overflow:auto;position:sticky;top:90px}
 #list button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;padding:6px 16px;cursor:pointer;text-align:start;min-height:42px;align-items:center;color:var(--text)}
 #list button:hover{background:var(--soft)}
 #list button[aria-current]{background:var(--soft);color:var(--ink);font-weight:700}
@@ -143,13 +141,11 @@ function show(i,keep){
 }
 function renderHist(){}
 function go(term){const t=fold(norm(term));let i=D.findIndex(r=>r.fe===t);if(i<0)i=D.findIndex(r=>r.fe.startsWith(t));if(i<0){$('q').value=term;renderList();return}$('q').value=D[i].e;letter='';markAZ();renderList();show(i)}
-function markAZ(){document.querySelectorAll('#az button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===letter))}
+function markAZ(){}
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setTL=()=>{$('theme').textContent=dark()?'☀ ڕووناک':'☾ تاریک';$('theme').setAttribute('aria-pressed',dark())};
 $('theme').addEventListener('click',()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sipara-theme',t)}catch(e){}setTL()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',setTL);setTL();
-$('az').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button data-l="${c.toLowerCase()}" aria-pressed="false">${c}</button>`).join('');
-$('az').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;letter=letter===b.dataset.l?'':b.dataset.l;$('q').value='';markAZ();renderList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-see]');if(b)go(b.dataset.see)});
 $('rnd').addEventListener('click',e=>{e.preventDefault();const pool=D.map((r,i)=>r.d?i:-1).filter(i=>i>=0);if(pool.length)show(pool[Math.floor(Math.random()*pool.length)])});
