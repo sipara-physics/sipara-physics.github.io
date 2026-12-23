@@ -33,7 +33,9 @@ header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inse
 .wrap{max-width:1240px;margin:auto}
 .hrow{display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap}
 .brand h1{margin:0;font:700 clamp(38px,6vw,52px)/1.1 "Amiri",serif;color:var(--ink)}
-.brand .sub2{font-size:17px;color:var(--blue);display:block}
+.brand .paren{font-size:.55em;font-weight:400;color:var(--blue)}
+.brand .cr{margin:2px 0 0;font-size:20px;color:var(--ink);line-height:1.5}
+.brand .cr2{margin:0;font-size:15px;color:var(--blue);line-height:1.6}
 .search{flex:1 1 380px;display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--blue);padding:4px 2px}
 .search svg{flex:none;color:var(--blue)}
 #q{flex:1;border:0;background:none;font:19px "Amiri",serif;color:var(--ink);padding:8px 0;min-height:46px;outline:none}
@@ -44,7 +46,7 @@ header{border-bottom:2px solid var(--ink);padding:calc(22px + env(safe-area-inse
 </style>
 <header><div class="wrap">
 <div class="hrow">
-<div class="brand"><h1>سیپارەی فیزیا</h1><span class="sub2">فەرهەنگی فیزیا · <span class="en">Sipara physics dictionary</span></span></div>
+<div class="brand"><h1>سیپارەی فیزیا <span class="paren">(فەرهەنگی فیزیا)</span></h1><p class="cr"><b>وەرگێڕانی حوسێن ڕابی</b></p><p class="cr2">وەرگێڕدراو لە فەرهەنگی فیزیای ئۆکسفۆرد · <span class="en">Oxford Dictionary of Physics</span></p></div>
 <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="بگەڕێ… momentum، کونە ڕەش، entropy" aria-label="گەڕان"><button id="rnd" type="button">وشەی هەڕەمەکی</button></label>
 </div>
 <div class="sub"><span id="count">باردەکرێت…</span><span class="hist" id="hist"></span></div>
@@ -128,7 +130,7 @@ function show(i,keep){
   $('view').innerHTML=`<div class="ehead"><h2 class="kt">${esc(r.k||'—')}</h2><span class="et en">${esc(r.e)}</span></div>
   <div class="meta"><span>${vol}</span>${r.o?`<span>شێوەکانی تر: <b>${esc(r.o)}</b></span>`:''}${r.y?`<span>هاوواتا: <b class="en">${esc(r.y)}</b></span>`:''}${r.s?`<span>بڕوانە: <button class="see en" data-see="${esc(r.s)}">${esc(r.s)}</button></span>`:''}</div>
   <div class="def">${defHtml(r.d)||'<p class="empty">ئەم وشەیە پێناسەی تایبەتی خۆی نییە؛ لە ناو پێناسەی وشەکانی تردا هاتووە.</p>'}</div>
-  <p class="credit">پێناسە: حوسێن ڕابی، وەرگێڕانی کوردیی قاموسی فیزیای ئۆکسفۆرد.</p>`;
+  <p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>`;
   try{window.renderMathInElement&&renderMathInElement($('view'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:false})}catch(e){}
   document.querySelectorAll('#list button[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
   document.querySelector(`#list button[data-i="${i}"]`)?.setAttribute('aria-current','true');
