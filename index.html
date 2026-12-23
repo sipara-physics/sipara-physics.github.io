@@ -213,7 +213,8 @@ function reply(q){const t=q.trim();if(!t)return;addMsg('u',esc(t));
   const c=clean(t);let res=search(c).filter(i=>D[i].d||D[i].k);
   if(!res.length&&c.length>3)res=search(c.slice(0,Math.max(3,c.length-2))).filter(i=>D[i].d);
   if(!res.length){addMsg('b',`ببورە، «${esc(c)}»م لە فەرهەنگەکەدا نەدۆزییەوە. بە شێوەیەکی تر بینووسە، یان بە ئینگلیزی تاقی بکەرەوە.`);return}
-  answer(res[0],res.slice(1,5))}
+  const best=res.slice(0,6).find(i=>D[i].d)??res[0];
+  answer(best,res.filter(i=>i!==best).slice(0,4))}
 const openChat=o=>{$('chat').hidden=!o;$('chatbtn').setAttribute('aria-expanded',o);if(o){if(!$('msgs').children.length)addMsg('b','سڵاو! من یاریدەدەری فەرهەنگم. هەر وشەیەکی فیزیا بنووسە بە کوردی یان ئینگلیزی، مانا و پێناسەکەیت پێدەڵێم.');setTimeout(()=>$('chatin').focus(),50)}};
 $('chatbtn').addEventListener('click',()=>openChat($('chat').hidden));
 $('chatx').addEventListener('click',()=>openChat(false));
