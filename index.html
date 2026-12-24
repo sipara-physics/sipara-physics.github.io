@@ -127,7 +127,7 @@ body:not(.home) .foot{display:none}
 .orow .m{color:var(--mute);font-size:13.5px}
 .sim{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
 .sim button{border:0;background:none;text-align:right;padding:3px 0;cursor:pointer;color:var(--blue);font-size:15.5px}
-.sim .en{color:var(--mute);font-size:12.5px;margin-inline-start:6px}
+.sim .en{color:var(--mute);font-size:12.5px;margin:0 8px}
 .credit{color:var(--mute);font-size:13px;padding:0 20px;margin:12px 0 4px}
 .letters{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
 .letters button{min-width:34px;border:1px solid var(--line);background:var(--bg);border-radius:100px;cursor:pointer;color:var(--mute);font-size:14px}
@@ -154,6 +154,14 @@ body:not(.home) .foot{display:none}
  .sim,.blist{grid-template-columns:1fr;columns:1}
  .def{font-size:16px}
 }
+.pick,.panel{display:none!important}
+.card .src{display:none}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.cmp .dn{color:var(--mute);font-size:12.5px;font-weight:500;white-space:nowrap}
+.cmp .w b{font-weight:500}
+.cmp .m{color:var(--mute);font-size:13px;margin-inline-start:8px}
+.cmp .no{color:var(--faint);font-size:14px}
+@media(max-width:600px){.cmp{grid-template-columns:1fr;gap:0}.cmp .w{margin-bottom:8px}}
 </style>
 </head>
 <body class="home">
@@ -164,7 +172,7 @@ body:not(.home) .foot{display:none}
 
 <section id="home">
   <a class="mark" href="./"><span class="a">سیپا</span><span class="b">رە</span></a>
-  <p class="tag">فەرهەنگی فیزیای ئینگلیزی و کوردی · سێ فەرهەنگ لە یەک شوێندا</p>
+  <p class="tag">فەرهەنگی فیزیای ئینگلیزی و کوردی · وەرگێڕانی حوسێن ڕابی</p>
   <div id="slot1"></div>
 </section>
 
@@ -252,7 +260,7 @@ function submit(q){q=q.trim();if(!q)return;boxes.forEach(b=>b.sug.classList.add(
 })();
 const byId=id=>A.find(x=>x.id===id);
 function find(q,t){q=norm(q);if(!q)return[];const fq=fold(q),ku=isKu(q),w=ku?q:fq,g=[[],[],[],[]];
-  for(const x of A){if(!ON.includes(x.src))continue;const h=ku?[x.nk,...x.no.split('،').map(s=>s.trim())]:[x.ne];
+  for(const x of S){const h=ku?[x.nk,...x.no.split('،').map(s=>s.trim())]:[x.ne];
     let lv=h.some(s=>s===w)?0:h.some(s=>s.startsWith(w))?1:h.some(s=>s.includes(w))?2:(x.nd&&x.nd.includes(q))?3:-1;
     if(lv<0)continue;if(t==='ex'&&lv!==0||t==='st'&&lv!==1||t==='in'&&lv!==2||t==='df'&&lv!==3)continue;g[lv].push(x)}
   const ord={s:0,r:1,k:2};g.forEach(a=>a.sort((x,y)=>ord[x.src]-ord[y.src]||(x.k||x.e).length-(y.k||y.e).length));return g.flat()}
@@ -344,9 +352,9 @@ function linkify(){const box=document.querySelector('#page .def');if(!LKRX||!box
 /* ---------- entry ---------- */
 const lemma=s=>s.replace(/ies$/,'y').replace(/(?:ses|xes|ches|shes)$/,m=>m.slice(0,-2)).replace(/([^s])s$/,'$1');
 const lab=t=>`<div class="lab"><span>${t}</span></div>`;
-function entry(id){const x=byId(id);if(!x)return route();cur=x;view(false);setQ(x.k||x.e);document.title=(x.k||x.e)+' · سیپارە';
+function entry(id){const x=byId(id);if(!x||x.src!=='s'){location.hash='';return}cur=x;view(false);setQ(x.k||x.e);document.title=(x.k||x.e)+' · سیپارە';
   const le=lemma(x.ne),same=A.filter(y=>y!==x&&lemma(y.ne)===le);const seen=new Set();
-  const oth=same.filter(y=>{const k=y.src+y.nk;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>({s:0,r:1,k:2})[a.src]-({s:0,r:1,k:2})[b.src]).slice(0,8);
+  const oth=same.filter(y=>y.src!=='s').filter(y=>{const k=y.src+y.nk;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>({s:0,r:1,k:2})[a.src]-({s:0,r:1,k:2})[b.src]).slice(0,8);
   const w0=x.ne.split(' ')[0],sim=[],ss=new Set([x.ne]);
   for(const y of S){if(sim.length>=14)break;if(ss.has(y.ne))continue;if(y.ne.includes(x.ne)||(w0.length>3&&y.ne.split(' ').includes(w0))){ss.add(y.ne);sim.push(y)}}
   const fav=FAV.includes(id);
@@ -357,7 +365,9 @@ function entry(id){const x=byId(id);if(!x)return route();cur=x;view(false);setQ(
       ${x.im.length?`<div class="figs">${x.im.map(n=>`<img src="img/${encodeURIComponent(n)}" alt="" loading="lazy">`).join('')}</div>`:''}</div>`}
   else if(x.src==='r')body=lab(SRC.r)+`<div class="sbody def"><p>پۆلەکان: ${esc((x.g||'').split(' ').join('، '))}</p>${x.o?`<p>وشەکانی تر لە کتێبەکاندا: ${esc(x.o)}</p>`:''}${x.h==='b'?`<p style="color:var(--mute)">${HOW.b}</p>`:''}</div>`;
   else body=lab(SRC.k)+`<div class="sbody def">${x.o?`<p>وشەکانی تر: ${esc(x.o)}</p>`:''}<p><a href="${esc(x.u)}" target="_blank" rel="noopener">ئەو وتارەی ئەم وشەیەی تێدا هاتووە ↗</a></p></div>`;
-  const ot=oth.length?lab('لە فەرهەنگەکانی تردا')+`<div class="sbody">${oth.map(y=>`<div class="orow"><span class="src">${SHORT[y.src]}</span><b>${esc(y.k)}</b>${y.o?`<span class="m">${esc(y.o)}</span>`:''}${y.src==='r'&&y.g?`<span class="m">پۆلی ${esc(y.g.split(' ').join('، '))}</span>`:''}${y.src==='k'&&y.u?`<a class="m" href="${esc(y.u)}" target="_blank" rel="noopener">وتارەکە ↗</a>`:''}${y.src==='s'?`<a class="m" href="#w=${y.id}">پێناسە</a>`:''}</div>`).join('')}</div>`:'';
+  const cmpRow=(k,list)=>`<span class="dn">${SRC[k]}</span><span class="w">${list.length?list.map(y=>`<b>${esc(y.k)}</b>${y.o?`<span class="m">${esc(y.o)}</span>`:''}${k==='r'&&y.g?`<span class="m">پۆلی ${esc(y.g.split(' ').join('، '))}</span>`:''}${y.h==='b'?`<span class="m">${HOW.b}</span>`:''}${k==='k'&&y.u?`<a class="m" href="${esc(y.u)}" target="_blank" rel="noopener">وتارەکە ↗</a>`:''}`).join('<br>'):'<span class="no">لەم فەرهەنگەدا نییە</span>'}</span>`;
+  const cr=oth.filter(y=>y.src==='r'),ck=oth.filter(y=>y.src==='k');
+  const ot=lab('بەراورد لەگەڵ فەرهەنگەکانی تر')+`<div class="sbody cmp"><span class="dn">${SRC.s}</span><span class="w"><b>${esc(x.k||'—')}</b>${x.o?`<span class="m">${esc(x.o)}</span>`:''}</span>${cmpRow('r',cr)}${cmpRow('k',ck)}</div>`;
   const sm=sim.length?lab('وشە نزیکەکان')+`<div class="sbody sim">${sim.map(y=>`<button data-id="${y.id}">${esc(y.k||y.e)}<span class="en">${esc(y.e)}</span></button>`).join('')}</div>`:'';
   $('page').innerHTML=`<article class="ent"><h1>${esc(x.k||'—')} <span class="en">${esc(x.e)}</span><span class="acts"><button class="ibtn" id="fv" aria-label="نیشانکردن" aria-pressed="${fav}" style="${fav?'color:var(--blue)':''}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button></span></h1>${body}${ot}${sm}
    ${x.src==='s'?'<p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>':''}
@@ -376,8 +386,9 @@ function browse(l){view(false);setQ('');document.title='هەموو وشەکان 
 function favs(){view(false);setQ('');const L=FAV.map(byId).filter(Boolean);
   $('page').innerHTML=`<div class="hl">وشە نیشانکراوەکانم<span class="ln"></span><small>${L.length} وشە</small></div>`+(L.length?L.map(cardHtml).join(''):'<div class="none">هێشتا هیچ وشەیەکت نیشان نەکردووە.</div>')}
 function about(){view(false);setQ('');$('page').innerHTML=`<article class="ent"><h1>دەربارەی سیپارە</h1><div class="sbody def" style="margin-top:10px">
-  <p>سیپارە فەرهەنگێکی فیزیای ئینگلیزی و کوردییە و سێ فەرهەنگ لە یەک شوێندا کۆ دەکاتەوە. لە دوگمەی «فەرهەنگ» لە ناو خانەی گەڕاندا دەتوانیت هەڵیانبژێریت:</p>
-  <ol class="sn"><li><b>${SRC.s}</b>: وەرگێڕانی حوسێن ڕابی لە فەرهەنگی فیزیای ئۆکسفۆرد، بە پێناسەی تەواوەوە.</li><li><b>${SRC.r}</b>: ئەو وشانەی قوتابیان لە کتێبەکانی وەزارەتی پەروەردەدا دەیانخوێنن.</li><li><b>${SRC.k}</b>: ئەو وشانەی ئارمان خەلیل لە وتارەکانی ماڵپەڕی کاکێشاندا بەکاری هێناون.</li></ol>
+  <p>سیپارە فەرهەنگێکی فیزیای ئینگلیزی و کوردییە: وەرگێڕانی حوسێن ڕابی لە فەرهەنگی فیزیای ئۆکسفۆرد، بە پێناسەی تەواوەوە.</p>
+  <p>لە پەڕەی هەر وشەیەکدا، بۆ بەراورد، ئەو وشەیەش نیشان دەدرێت کە ئەم دوو سەرچاوەیە بەکاریان هێناوە:</p>
+  <ol class="sn"><li><b>${SRC.r}</b>: ئەو وشانەی قوتابیان لە کتێبەکانی وەزارەتی پەروەردەدا دەیانخوێنن.</li><li><b>${SRC.k}</b>: ئەو وشانەی ئارمان خەلیل لە وتارەکانی ماڵپەڕی کاکێشاندا بەکاری هێناون.</li></ol>
   <p>لە پێناسەکاندا کرتە لەسەر وشەیەکی هێڵدار بکە بۆ بینینی وشە ئینگلیزییەکەی، و کرتە لەسەر وشە شینەکان بکە بۆ چوون بۆ پێناسەکەیان.</p>
   <p><a href="old.html">شێوازی پێشووی ماڵپەڕەکە</a> · <a href="https://github.com/sipara-physics/sipara-physics.github.io/tree/main/sheets" target="_blank" rel="noopener">داگرتنی فەرهەنگەکان وەک خشتە</a></p></div></article>`}
 }
