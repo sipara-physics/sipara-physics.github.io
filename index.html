@@ -56,10 +56,10 @@ a{color:var(--blue)}
 .sug button:hover,.sug button[aria-selected=true]{background:var(--card2)}
 .sug .k{color:var(--blue);font-weight:500}.sug .d{color:var(--mute);font-size:12px}.sug .e{margin-inline-start:auto;color:var(--mute);font-size:13px}
 /* home */
-#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 16px 110px;text-align:center}
+#home{display:flex;flex-direction:column;align-items:center;padding:12vh 16px 10px;text-align:center}
 #home .tag{color:var(--mute);font-size:14.5px;margin:10px 0 22px}
 /* footer */
-.foot{position:fixed;inset:auto 0 0 0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);background:var(--bg);font-size:13.5px;z-index:4}
+.foot{position:relative;margin-top:30px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);background:var(--bg);font-size:13.5px;z-index:4}
 .foot a{color:var(--mute);text-decoration:none;padding:2px 10px;border-inline-start:1px solid var(--line2)}
 .foot a:first-child{border:0}
 .foot a.pri{background:var(--blue);color:#fff;border-radius:4px;border:0;margin-inline-end:6px}
@@ -162,6 +162,91 @@ body:not(.home) .foot{display:none}
 .cmp .m{color:var(--mute);font-size:13px;margin-inline-start:8px}
 .cmp .no{color:var(--faint);font-size:14px}
 @media(max-width:600px){.cmp{grid-template-columns:1fr;gap:0}.cmp .w{margin-bottom:8px}}
+
+.enc{width:min(1040px,100%);margin-top:44px;text-align:right;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.enc{grid-template-columns:1fr}}
+.encbox{border:1px solid var(--line2);border-radius:6px;padding:0 0 14px;background:var(--bg)}
+.encbox h2{margin:0 0 10px;padding:8px 16px;font:500 15px/1.6 var(--f);color:var(--ink);background:var(--card);border-bottom:1px solid var(--line2);border-radius:6px 6px 0 0;display:flex;align-items:center;gap:8px}
+.encbox h2 .sp{flex:1}
+.encbox h2 button{border:0;background:none;color:var(--blue);font-size:13px;cursor:pointer;padding:0}
+.encin{padding:0 16px}
+.feat h3{margin:0;font:400 26px/1.4 var(--f)}
+.feat h3 a{color:var(--ink);text-decoration:none}
+.feat h3 a:hover{color:var(--blue)}
+.feat h3 .en{font:350 16px "Schibsted Grotesk",sans-serif;color:var(--mute);margin:0 12px}
+.feat .fimg{float:left;margin:4px 14px 8px 0;max-width:42%;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:4px}
+.feat .def{font-size:15.5px;line-height:1.95;max-height:16em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.feat .rm{clear:both;display:inline-block;margin-top:6px;font-size:14px}
+.dyk ul{margin:0;padding:0 16px 0 0;list-style:none}
+.dyk li{position:relative;padding:4px 14px 4px 0;font-size:15px;line-height:1.8;color:var(--text)}
+.dyk li::before{content:"";position:absolute;right:0;top:15px;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.dyk li a{color:var(--blue);text-decoration:none;font-weight:500}
+.tops{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tops a{display:block;border:1px solid var(--line2);border-radius:6px;padding:8px 12px;text-decoration:none;color:var(--ink);font-size:15px}
+.tops a:hover{border-color:var(--blue);color:var(--blue)}
+.tops a small{display:block;color:var(--mute);font-size:12.5px}
+.rnd{display:flex;flex-wrap:wrap;gap:6px}
+.rnd a{border:1px solid var(--line);border-radius:100px;padding:0 12px;font-size:14px;text-decoration:none;color:var(--ink);line-height:2}
+.rnd a:hover{border-color:var(--blue);color:var(--blue)}
+.wide{grid-column:1/-1}
+.encbar{grid-column:1/-1;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;color:var(--mute);font-size:13.5px;align-items:center}
+.encbar button{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:2px 14px;cursor:pointer;color:var(--ink);font-size:14px}
+
+/* ---------- home designs ---------- */
+.abc{display:none}.abc .letters a{display:inline-block;min-width:32px;text-align:center;border:1px solid var(--line);border-radius:100px;margin:2px;text-decoration:none;color:var(--ink);font-size:14px}
+.rnd .rs{display:none}
+.dpick{position:fixed;top:56px;left:14px;z-index:20;display:flex;gap:4px;align-items:center;background:var(--ink);color:var(--bg);border-radius:100px;padding:3px 6px 3px 12px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.dpick button{border:0;border-radius:100px;padding:0 10px;height:28px;cursor:pointer;background:transparent;color:var(--bg);font:500 13px var(--f)}
+.dpick button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+/* 2: magazine */
+body.d2 .enc{grid-template-columns:1fr 1fr}
+body.d2 .feat{grid-column:1/-1;border:0;background:var(--card);border-radius:14px;padding-bottom:20px}
+body.d2 .feat h2{background:none;border:0;color:var(--mute);font-size:13px}
+body.d2 .feat h3{font-size:38px;font-weight:700}
+body.d2 .feat .fimg{max-width:44%;border:0;border-radius:12px}
+body.d2 .feat .def{font-size:17px;max-height:13em}
+body.d2 .encbox:not(.feat){border:0;border-top:3px solid var(--ink);border-radius:0}
+body.d2 .encbox:not(.feat) h2{background:none;border:0;font-size:18px;font-weight:700;padding:10px 0}
+body.d2 .encin,body.d2 .dyk ul{padding-inline:0}
+body.d2 .tops{display:flex;flex-wrap:wrap}
+body.d2 .tops a{border-radius:100px;padding:4px 14px}
+body.d2 .tops a small{display:inline;margin-inline-start:6px}
+body.d2 .rnd a{border:0;padding:0 6px;font-size:calc(15px * var(--w));color:var(--blue)}
+/* 3: cards */
+body.d3 .encbox{border:0;background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+body.d3 .encbox h2{background:none;border:0;font-size:17px;font-weight:700;padding:14px 18px 2px}
+body.d3 .encin{padding:0 18px}
+body.d3 .feat .fimg{border:0;border-radius:12px}
+body.d3 .tops a{background:var(--bg);border:0;border-inline-start:4px solid var(--c,#1d6eb8);border-radius:10px}
+body.d3 .tops a:nth-child(1){--c:#5b4bd6}body.d3 .tops a:nth-child(2){--c:#d98a00}body.d3 .tops a:nth-child(3){--c:#d6336c}body.d3 .tops a:nth-child(4){--c:#e8590c}body.d3 .tops a:nth-child(5){--c:#2b8a3e}body.d3 .tops a:nth-child(6){--c:#1d6eb8}body.d3 .tops a:nth-child(7){--c:#666}
+body.d3 .rnd a{background:var(--bg);border:0}
+/* 4: newspaper */
+body.d4 .enc{grid-template-columns:2fr 1fr;gap:0 28px}
+body.d4 .encbox{border:0;border-radius:0;padding:0}
+body.d4 .encbox h2{background:none;border:0;border-top:4px double var(--ink);border-bottom:1px solid var(--ink);border-radius:0;font:900 16px/1.6 var(--f);padding:6px 0;margin-bottom:12px}
+body.d4 .encin,body.d4 .dyk ul{padding:0}
+body.d4 .feat h3{font-size:34px;font-weight:900;line-height:1.3}
+body.d4 .feat .def{column-count:2;column-gap:24px;column-rule:1px solid var(--line2);max-height:none;-webkit-mask-image:none;mask-image:none}
+body.d4 .feat .fimg{float:none;display:block;max-width:100%;margin:0 0 10px;border:0;border-radius:0;filter:grayscale(1)}
+body.d4 .dyk{border-inline-start:1px solid var(--line2);padding-inline-start:20px}
+body.d4 .tops a,body.d4 .rnd a{border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:4px 0}
+body.d4 .rnd a{font-weight:700}
+@media(max-width:820px){body.d4 .enc{grid-template-columns:1fr}body.d4 .feat .def{column-count:1}body.d4 .dyk{border:0;padding:0}}
+/* 5: index */
+body.d5 .abc{display:block;order:-1}
+body.d5 .enc{display:flex;flex-direction:column}
+body.d5 .feat .def{max-height:8em}
+body.d5 .tops{display:block;columns:2}
+body.d5 .tops a{border:0;padding:2px 0;color:var(--blue)}
+body.d5 .tops a small{display:inline;margin-inline-start:6px}
+body.d5 .rnd{display:block;columns:2;column-gap:28px}
+body.d5 .rnd a{display:block;border:0;border-radius:0;border-bottom:1px dashed var(--line2);padding:4px 0;break-inside:avoid;color:var(--blue)}
+body.d5 .rnd .rs{display:block;color:var(--text);font-size:13.5px;line-height:1.7}
+@media(max-width:600px){body.d5 .tops,body.d5 .rnd{columns:1}}
+#home>.mark,#home>.tag,#home>#slot1{display:none}
+#home{padding:8px 16px 10px}
+.enc{margin-top:18px}
+.hwel{width:min(1040px,100%);text-align:right;color:var(--mute);font-size:14px;margin:14px 0 0}
 </style>
 </head>
 <body class="home">
@@ -170,20 +255,24 @@ body:not(.home) .foot{display:none}
   <button class="ibtn" id="favb" aria-label="نیشانکراوەکان" title="نیشانکراوەکانم"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button>
 </div>
 
-<section id="home">
-  <a class="mark" href="./"><span class="a">سیپا</span><span class="b">رە</span></a>
-  <p class="tag">فەرهەنگی فیزیای ئینگلیزی و کوردی · وەرگێڕانی حوسێن ڕابی</p>
-  <div id="slot1"></div>
-</section>
-
 <header class="hdr hide" id="hdr">
   <div class="hrow"><a class="mark" href="./" id="mini"><span class="a">سیپا</span><span class="b">رە</span></a><div id="slot2" class="sb"></div><span class="sp"></span><div class="ibtns" id="hicons"></div></div>
   <nav class="tabs" id="tabs" aria-label="جۆری گەڕان"></nav>
 </header>
+
+<section id="home">
+  <a class="mark" href="./"><span class="a">سیپا</span><span class="b">رە</span></a>
+  <p class="tag">فەرهەنگی فیزیای ئینگلیزی و کوردی · وەرگێڕانی حوسێن ڕابی</p>
+  <div id="slot1"></div>
+  <p class="hwel">فەرهەنگی فیزیای ئینگلیزی و کوردی · وەرگێڕانی حوسێن ڕابی</p>
+  <div class="enc" id="enc"></div>
+</section>
+
+
 <main class="page hide" id="page"></main>
 
 <nav class="foot" id="foot">
-  <a href="#about">دەربارە</a><a href="#browse">هەموو وشەکان</a><a href="https://github.com/sipara-physics/sipara-physics.github.io/tree/main/sheets" target="_blank" rel="noopener">خشتەکان</a><a href="old.html">شێوازی پێشوو</a>
+  <a href="#about">دەربارە</a><a href="#browse">هەموو وشەکان</a><a href="#random">وشەی هەڕەمەکی</a><a href="https://github.com/sipara-physics/sipara-physics.github.io/tree/main/sheets" target="_blank" rel="noopener">خشتەکان</a><a href="old.html">شێوازی پێشوو</a>
   <span class="sp"></span><a class="pri" href="https://github.com/sipara-physics/sipara-physics.github.io/issues/new?title=%D9%BE%DB%8E%D8%B4%D9%86%DB%8C%D8%A7%D8%B1%3A%20" target="_blank" rel="noopener">پێشنیار بکە</a>
 </nav>
 <div id="loading">بارکردن…</div>
@@ -271,17 +360,66 @@ function snip(x){if(x.src==='s')return plain(x.d)||(x.s?'بڕوانە: '+x.s:'ل
   return[x.o?'شێوەکانی تر: '+x.o:'','لە وتارەکانی کاکێشانەوە',HOW[x.h]||''].filter(Boolean).join(' · ')}
 const cardHtml=x=>`<button class="card" data-id="${x.id}"><div class="t"><span class="k">${esc(x.k||x.e)}</span><span class="src"><span class="lg">${SRC[x.src]}</span><span class="sh">${SHORT[x.src]}</span></span><span class="e en">${esc(x.e)}</span></div><div class="s">${esc(snip(x))}</div></button>`;
 
+/* ---------- encyclopedia home ---------- */
+const TOP=[['ast','ئەستێرەناسی و گەردوون',/ئەستێرە|گەلەئەستێرە|گەلە ئەستێرە|هەسارە|گەردوون|کونەڕەش|کونە ڕەش|خۆر/],
+ ['ele','کارەبا و موگناتیس',/کارەبا|موگناتیس|بارگە|تەزوو|ڤۆڵت|بەرگری/],
+ ['opt','ڕووناکی و شەپۆل',/ڕووناکی|هاوێنە|تیشک|شەپۆل|لەرەلەر|ئاوێنە/],
+ ['hot','گەرمی و وزە',/گەرمی|ئەنترۆپی|پلەی گەرمی|گەرما|وزەی ناوەکی|گاز/],
+ ['mec','میکانیک و جووڵە',/هێز|جووڵە|تەوژم|خێرایی|تاودان|لێکخشاندن|کێشکردن/],
+ ['nuc','تەنۆلکە و ناوک',/ئەلیکترۆن|پرۆتۆن|نیوترۆن|نیۆترۆن|ناوک|تەنۆلکە|کوارک|کوانتەم|ئەتۆم/],
+ ['uni','یەکە و پێوانە',/یەکەی |یەکەیەکی|پێوانە|SI/]];
+let TOPS=null;
+function topIdx(){if(TOPS)return TOPS;TOPS={};for(const [k,,re] of TOP)TOPS[k]=S.filter(x=>x.d&&re.test(x.k+' '+x.d.slice(0,400)));return TOPS}
+const pick=(a,n)=>{const c=a.slice(),o=[];while(o.length<n&&c.length)o.push(c.splice(Math.floor(Math.random()*c.length),1)[0]);return o};
+function firstSent(d){const p=plain(d).replace(/\s*…\s*/g,' … ');const m=p.match(/^(.{40,220}?[.؟!])(\s|$)/);return m?m[1]:(p.length>200?p.slice(0,200)+'…':p)}
+function home(){const box=$('enc');if(!S.length){box.innerHTML='';return}
+  const long=S.filter(x=>x.k&&x.d&&x.d.length>450),withImg=long.filter(x=>x.im.length);
+  const f=(Math.random()<.45&&withImg.length?pick(withImg,1):pick(long,1))[0];
+  const para=f.d.split('\n').filter(p=>p.trim()&&!p.startsWith('[جەدوەل]')).slice(0,2).join('\n');
+  const dyk=pick(S.filter(x=>x.k&&x.d&&x.d.length>90&&x.d.length<700&&!/\\\(|\\\[/.test(x.d.slice(0,200))),5);
+  const rnd=pick(S.filter(x=>x.k&&x.d),14);const T2=topIdx();
+  box.innerHTML=`<section class="encbox feat"><h2>وتاری هەڵبژێردراو<span class="sp"></span><button data-act="re">وتارێکی تر</button></h2><div class="encin">
+     <h3><a href="#w=${f.id}">${esc(f.k)}</a><span class="en">${esc(f.e)}</span></h3>
+     ${f.im.length?`<img class="fimg" src="img/${encodeURIComponent(f.im[0])}" alt="" loading="lazy">`:''}
+     <div class="def">${defHtml(para)}</div><a class="rm" href="#w=${f.id}">هەموو پێناسەکە بخوێنەوە ←</a></div></section>
+   <section class="encbox dyk"><h2>ئایا دەزانیت…؟</h2><ul>${dyk.map(x=>`<li><a href="#w=${x.id}">${esc(x.k)}</a>: ${esc(firstSent(x.d))}</li>`).join('')}</ul></section>
+   <section class="encbox wide"><h2>بابەتەکان</h2><div class="encin tops">${TOP.map(([k,l])=>`<a href="#topic=${k}">${l}<small>${T2[k].length.toLocaleString('en')} وشە</small></a>`).join('')}</div></section>
+   <section class="encbox wide"><h2>وشەی هەڕەمەکی<span class="sp"></span><button data-act="re">وشەی تر</button></h2><div class="encin rnd">${rnd.map((x,i)=>`<a href="#w=${x.id}" style="--w:${[1,1.25,.9,1.1,1.4,.95][i%6]}">${esc(x.k)}<span class="rs">${esc(firstSent(x.d))}</span></a>`).join('')}</div></section>
+   <section class="encbox wide abc"><h2>وشەکان بە پیت</h2><div class="encin"><div class="letters">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<a class="en" href="#browse&l=${c}">${c}</a>`).join('')}</div><div class="letters">${'ئابپتجچحخدرڕزژسشعغفڤقکگلڵمنهەوۆیێ'.split('').map(c=>`<a href="#browse&l=${encodeURIComponent(c)}">${c}</a>`).join('')}</div></div></section>
+   <div class="encbar">${S.length.toLocaleString('en')} وشە · ${S.reduce((a,x)=>a+x.im.length,0)} وێنە · وەرگێڕانی حوسێن ڕابی<button data-act="go">وشەیەکی هەڕەمەکی</button></div>`;
+  try{renderMathInElement(box,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'})}catch(e){}}
+$('enc').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='re')home();else randomWord()});
+function randomWord(){const a=S.filter(x=>x.k&&x.d);location.hash='#w='+a[Math.floor(Math.random()*a.length)].id}
+function topic(k){const t=TOP.find(x=>x[0]===k);if(!t){location.hash='';return}view(false);setQ('');document.title=t[1]+' · سیپارە';
+  const L=topIdx()[k].slice().sort((a,b)=>a.nk.localeCompare(b.nk,'ckb'));
+  $('page').innerHTML=`<div class="hl">${t[1]}<span class="ln"></span><small>${L.length} وشە</small></div>`+L.slice(0,300).map(cardHtml).join('')}
+$('enc').addEventListener('click',e=>{const t=e.target.closest('.def .tw');if(t)t.classList.toggle('open')});
+
+let DES=3;try{DES=+(new URLSearchParams(location.search).get('d')||localStorage.getItem('sp-design')||3)}catch(e){}
+const DN=['دەروازە','گۆڤار','کارت','ڕۆژنامە','پێڕست'];
+function setDes(n){if(!(n>=1&&n<=5))n=3;DES=n;document.body.classList.remove('d1','d2','d3','d4','d5');document.body.classList.add('d'+n);try{localStorage.setItem('sp-design',n)}catch(e){}
+  document.querySelectorAll('.dpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===n))}
+{const d=document.createElement('div');d.className='dpick hide';d.setAttribute('role','group');d.setAttribute('aria-label','دیزاینی پەڕەی سەرەکی');
+ d.innerHTML='<span>دیزاین</span>'+DN.map((l,i)=>`<button data-d="${i+1}" title="${l}">${l}</button>`).join('');document.body.append(d);
+ d.onclick=e=>{const b=e.target.closest('button');if(b){setDes(+b.dataset.d);d.classList.add('hide');if(location.hash&&location.hash!=='#')location.hash=''}};
+ const pb=document.createElement('button');pb.className='ibtn';pb.id='desb';pb.setAttribute('aria-label','دیزاین');pb.title='گۆڕینی دیزاین';
+ pb.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>';
+ $('theme').after(pb);pb.onclick=e=>{e.stopPropagation();d.classList.toggle('hide')};
+ document.addEventListener('click',e=>{if(!d.contains(e.target)&&e.target!==pb)d.classList.add('hide')})}
+setDes(DES);
 /* ---------- routing ---------- */
 addEventListener('hashchange',route);
 function route(){if(!ready)return;const h=location.hash.slice(1),p=new URLSearchParams(h);window.scrollTo(0,0);
   if(h.startsWith('q=')){T=p.get('t')||'all';return results(p.get('q'),+(p.get('n')||40))}
   if(h.startsWith('w='))return entry(p.get('w'));
   if(h.startsWith('browse'))return browse(p.get('l'));
+  if(h==='random')return randomWord();
+  if(h.startsWith('topic='))return topic(p.get('topic'));
   if(h==='fav')return favs();if(h==='about')return about();
-  document.body.classList.add('home');$('home').classList.remove('hide');$('hdr').classList.add('hide');$('page').classList.add('hide');$('corner').classList.remove('hide');
-  setQ('');cur=null;document.title='سیپارە · فەرهەنگی فیزیا'}
+  document.body.classList.add('home');$('home').classList.remove('hide');$('hdr').classList.remove('hide');$('tabs').classList.add('hide');$('page').classList.add('hide');$('hicons').append($('theme'),$('desb'),$('favb'));$('corner').classList.add('hide');boxes[1].cnt.textContent='';
+  setQ('');cur=null;document.title='سیپارە · فەرهەنگی فیزیا';if(!$('enc').innerHTML)home()}
 function view(tabs){document.body.classList.remove('home');$('home').classList.add('hide');$('hdr').classList.remove('hide');$('page').classList.remove('hide');
-  $('hicons').append($('theme'),$('favb'));$('corner').classList.add('hide');$('tabs').classList.toggle('hide',!tabs);boxes[1].cnt.textContent=''}
+  $('hicons').append($('theme'),$('desb'),$('favb'));$('corner').classList.add('hide');$('tabs').classList.toggle('hide',!tabs);boxes[1].cnt.textContent=''}
 function go(id){location.hash='#w='+encodeURIComponent(id)}
 $('favb').onclick=()=>location.hash='#fav';
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sp-theme',t)}catch(e){}};
@@ -367,7 +505,7 @@ function entry(id){const x=byId(id);if(!x||x.src!=='s'){location.hash='';return}
   else body=lab(SRC.k)+`<div class="sbody def">${x.o?`<p>وشەکانی تر: ${esc(x.o)}</p>`:''}<p><a href="${esc(x.u)}" target="_blank" rel="noopener">ئەو وتارەی ئەم وشەیەی تێدا هاتووە ↗</a></p></div>`;
   const cmpRow=(k,list)=>`<span class="dn">${SRC[k]}</span><span class="w">${list.length?list.map(y=>`<b>${esc(y.k)}</b>${y.o?`<span class="m">${esc(y.o)}</span>`:''}${k==='r'&&y.g?`<span class="m">پۆلی ${esc(y.g.split(' ').join('، '))}</span>`:''}${y.h==='b'?`<span class="m">${HOW.b}</span>`:''}${k==='k'&&y.u?`<a class="m" href="${esc(y.u)}" target="_blank" rel="noopener">وتارەکە ↗</a>`:''}`).join('<br>'):'<span class="no">لەم فەرهەنگەدا نییە</span>'}</span>`;
   const cr=oth.filter(y=>y.src==='r'),ck=oth.filter(y=>y.src==='k');
-  const ot=lab('بەراورد لەگەڵ فەرهەنگەکانی تر')+`<div class="sbody cmp"><span class="dn">${SRC.s}</span><span class="w"><b>${esc(x.k||'—')}</b>${x.o?`<span class="m">${esc(x.o)}</span>`:''}</span>${cmpRow('r',cr)}${cmpRow('k',ck)}</div>`;
+  const ot=(cr.length||ck.length)?lab('بەراورد لەگەڵ فەرهەنگەکانی تر')+`<div class="sbody cmp"><span class="dn">${SRC.s}</span><span class="w"><b>${esc(x.k||'—')}</b>${x.o?`<span class="m">${esc(x.o)}</span>`:''}</span>${cr.length?cmpRow('r',cr):''}${ck.length?cmpRow('k',ck):''}</div>`:'';
   const sm=sim.length?lab('وشە نزیکەکان')+`<div class="sbody sim">${sim.map(y=>`<button data-id="${y.id}">${esc(y.k||y.e)}<span class="en">${esc(y.e)}</span></button>`).join('')}</div>`:'';
   $('page').innerHTML=`<article class="ent"><h1>${esc(x.k||'—')} <span class="en">${esc(x.e)}</span><span class="acts"><button class="ibtn" id="fv" aria-label="نیشانکردن" aria-pressed="${fav}" style="${fav?'color:var(--blue)':''}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button></span></h1>${body}${ot}${sm}
    ${x.src==='s'?'<p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>':''}
