@@ -528,6 +528,13 @@ function setDes(n){if(!(n>=1&&n<=10))n=8;DES=n;for(let i=1;i<=10;i++)document.bo
  $('theme').after(pb);pb.onclick=e=>{e.stopPropagation();d.classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!d.contains(e.target)&&e.target!==pb)d.classList.add('hide')})}
 setDes(DES);
+let LOC=null;
+async function shareUrl(id){try{if(!LOC)LOC=await fetch('words/loc.json').then(r=>r.json())}catch(e){LOC={}}
+  return LOC[id]?location.origin+LOC[id]:location.href}
+$('page').addEventListener('click',async e=>{const b=e.target.closest('#shr');if(!b||!cur)return;
+  const url=await shareUrl(cur.id),title=(cur.k||'')+' ('+cur.e+') · سیپارەی فیزیا';
+  if(navigator.share){try{await navigator.share({title,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);b.title='بەستەرەکە کۆپی کرا';b.style.color='var(--blue)';setTimeout(()=>{b.style.color=''},1500)}catch(err){prompt('بەستەری ئەم وشەیە:',url)}});
 /* ---------- routing ---------- */
 addEventListener('hashchange',route);
 function route(){if(!ready)return;const h=location.hash.slice(1),p=new URLSearchParams(h);window.scrollTo(0,0);
@@ -628,7 +635,7 @@ function entry(id){const x=byId(id);if(!x||x.src!=='s'){location.hash='';return}
   const cr=oth.filter(y=>y.src==='r'),ck=oth.filter(y=>y.src==='k');
   const ot=(cr.length||ck.length)?lab('بەراورد لەگەڵ فەرهەنگەکانی تر')+`<div class="sbody cmp"><span class="dn">${SRC.s}</span><span class="w"><b>${esc(x.k||'—')}</b>${x.o?`<span class="m">${esc(x.o)}</span>`:''}</span>${cr.length?cmpRow('r',cr):''}${ck.length?cmpRow('k',ck):''}</div>`:'';
   const sm=sim.length?lab('وشە نزیکەکان')+`<div class="sbody sim">${sim.map(y=>`<button data-id="${y.id}">${esc(y.k||y.e)}<span class="en">${esc(y.e)}</span></button>`).join('')}</div>`:'';
-  $('page').innerHTML=`<article class="ent"><h1>${esc(x.k||'—')} <span class="en">${esc(x.e)}</span><span class="acts"><button class="ibtn" id="fv" aria-label="نیشانکردن" aria-pressed="${fav}" style="${fav?'color:var(--blue)':''}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button></span></h1>${body}${ot}${sm}
+  $('page').innerHTML=`<article class="ent"><h1>${esc(x.k||'—')} <span class="en">${esc(x.e)}</span><span class="acts"><button class="ibtn" id="shr" aria-label="هاوبەشکردن" title="هاوبەشکردن"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="fv" aria-label="نیشانکردن" aria-pressed="${fav}" style="${fav?'color:var(--blue)':''}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></button></span></h1>${body}${ot}${sm}
    ${x.src==='s'?'<p class="credit">وەرگێڕانی حوسێن ڕابی، لە فەرهەنگی فیزیای ئۆکسفۆرد.</p>':''}
    <p class="credit"><a target="_blank" rel="noopener" href="https://github.com/sipara-physics/sipara-physics.github.io/issues/new?title=${encodeURIComponent('پێشنیار: '+x.e+' → ')}">پێشنیارێکت بۆ ئەم وشەیە هەیە؟ ↗</a></p></article>`;
   try{renderMathInElement($('page'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false,strict:'ignore'})}catch(e){}
