@@ -475,9 +475,9 @@ function topic(k){const t=TOP.find(x=>x[0]===k);if(!t){location.hash='';return}v
   $('page').innerHTML=`<div class="hl">${t[1]}<span class="ln"></span><small>${L.length} وشە</small></div>`+L.slice(0,300).map(cardHtml).join('')}
 $('enc').addEventListener('click',e=>{const t=e.target.closest('.def .tw');if(t)t.classList.toggle('open')});
 
-let DES=3;try{DES=+(new URLSearchParams(location.search).get('d')||localStorage.getItem('sp-design')||3)}catch(e){}
+let DES=8;try{DES=+(new URLSearchParams(location.search).get('d')||localStorage.getItem('sp-design2')||8)}catch(e){}
 const DN=['دەروازە','گۆڤار','کارت','ڕۆژنامە','پێڕست','ئاسمان','نەخشە','دەفتەر','بێنتۆ','خشتەی خانەکان'];
-function setDes(n){if(!(n>=1&&n<=10))n=3;DES=n;for(let i=1;i<=10;i++)document.body.classList.remove('d'+i);document.body.classList.add('d'+n);try{localStorage.setItem('sp-design',n)}catch(e){}
+function setDes(n){if(!(n>=1&&n<=10))n=8;DES=n;for(let i=1;i<=10;i++)document.body.classList.remove('d'+i);document.body.classList.add('d'+n);try{localStorage.setItem('sp-design2',n)}catch(e){}
   document.querySelectorAll('.dpick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===n))}
 {const d=document.createElement('div');d.className='dpick hide';d.setAttribute('role','group');d.setAttribute('aria-label','دیزاینی پەڕەی سەرەکی');
  d.innerHTML='<span>دیزاین</span>'+DN.map((l,i)=>`<button data-d="${i+1}" title="${l}">${l}</button>`).join('');document.body.append(d);
