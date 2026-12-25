@@ -343,6 +343,30 @@ body.d10 .rnd{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1f
 body.d10 .rnd a{font-size:11.5px;border-width:1.5px}
 body.d10 .rnd a::before{font-size:24px}
 body.d10 .rnd a::after{content:attr(data-n);position:absolute;top:6px;left:7px;font:600 10px "Schibsted Grotesk",sans-serif;color:var(--mute)}
+
+/* ---------- day / night for every design ---------- */
+body.d8,body.d9,body.d10{--title:#111}
+body.d6,body.d7{--title:#fff}
+body.d10 .tops a,body.d10 .tops a::before{color:#111}
+html[data-theme=dark] body.d8{--bg:#1c1a15;--card:#24211b;--card2:#2c2820;--line:#3d382c;--line2:#332f25;--ink:#efe8d6;--text:#d6ccb4;--mute:#a59a80;--faint:#8a8068;--blue:#8fb6ff;--btn:#2c2820;--title:#f5efe0;color-scheme:dark;
+ background-color:#1c1a15;background-image:repeating-linear-gradient(#1c1a15 0 31px,#28241c 31px 32px)}
+html[data-theme=dark] body.d8 .hdr,html[data-theme=dark] body.d8 .foot{background:#1c1a15}
+html[data-theme=dark] body.d8 .encbox{background:#22201a;box-shadow:0 1px 0 #332f25,0 10px 24px rgba(0,0,0,.35)}
+html[data-theme=dark] body.d8 .encbox h2{color:#8fb6ff}
+html[data-theme=dark] body.d8 .dyk,html[data-theme=dark] body.d8 .tops a{background:#3a3418}
+html[data-theme=dark] body.d8 .tops a:nth-child(even){background:#17323f}
+html[data-theme=dark] body.d8 .tops a:nth-child(3n){background:#3d2026}
+html[data-theme=dark] body.d8 .feat .fimg{border-color:#2c2820}
+html[data-theme=dark] body.d9{--bg:#111;--card:#1c1c1c;--card2:#262626;--line:#333;--line2:#2a2a2a;--ink:#eee;--text:#ccc;--mute:#999;--btn:#262626;--title:#fff;color-scheme:dark}
+html[data-theme=dark] body.d9 .hdr{background:#111}
+html[data-theme=dark] body.d9 .encbox,html[data-theme=dark] body.d9 .rnd a{background:#1c1c1c}
+html[data-theme=dark] body.d9 .wide{background:transparent}
+html[data-theme=dark] body.d9 .feat{background:#000}
+body.d9 .dyk{--ink:#111;--text:#222;--mute:#5c4a12;--blue:#111}
+html[data-theme=dark] body.d10{--bg:#121212;--card:#1c1c1c;--card2:#262626;--line:#3a3a3a;--line2:#2a2a2a;--ink:#f2f2f2;--text:#cfcfcf;--mute:#a0a0a0;--btn:#2a2a2a;--title:#fff;color-scheme:dark}
+html[data-theme=dark] body.d10 .rnd a{background:#1c1c1c}
+html[data-theme=dark] body.d9 .dyk{background:#ffd166}
+html[data-theme=dark] body.d10 .tops a{border-color:#111}
 </style>
 </head>
 <body class="home">
